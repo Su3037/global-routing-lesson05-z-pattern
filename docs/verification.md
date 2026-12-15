@@ -1,56 +1,54 @@
 # Verification · 验证记录
 
-Every result below was produced by running the command shown, in the cloud work environment on 2026-12-07
-(Node 22.23.5, Playwright 1.63.0 / Chromium headless shell 1243, FFmpeg 6.1.1, Python 3.13; voice in a Python 3.12
-venv). Nothing was skipped unless it says so. Reports: `build/*.json` (not committed; regenerate with the commands).
+Every result below was produced by running the command shown, in the cloud work environment on 2026-12-15
+(Node 22.23.5, Playwright 1.63.0 / Chromium headless shell, FFmpeg 6.1.1, Python 3.13.18; voice in a Python 3.12
+venv on CPU). Nothing was skipped unless it says so. Reports go to `build/*.json` (not committed; regenerate them
+with the commands).
 
 ## Summary
 
 | Command | Result |
 |---|---|
-| `node --test tests/*.test.mjs` | **36 / 36** pass: domain goldens (T, chain, bend, source fork, crossing, duplicate edge, label-only tap, cycle, example MMM tree T1–T5, degree sum 22), validation, grading of all 8 challenges (right answer passes, typical wrong answer fails, c6 brute-force proves several valid repairs), content parity zh/en, JS vs Python reference on 300 seeded random graphs plus metamorphic checks (reverse, shuffle, move, duplicated edge), upstream-helper comparison views against the recorded probes |
-| `python3 -m pytest -q tests/` | **4 / 4** pass: the reference passes all 29 cases, the untouched starter is all TODO, the browser bundle equals the sources, hand goldens |
-| `node tests/browser.mjs` (local server under `/cts-lesson07-tapping-points/`) | **18 / 18** pass: zh 1440, en 1024, zh 390 load with no errors and no horizontal overflow, ten sections in order; example tree; moving never changes degrees; adding an edge makes a cycle and undo restores; include-source switch; c4 and c6 graded from the lab graph; c5 wrong answer explained; film frame → lab → back to the same time; language switch keeps the lab graph |
-| `node tests/browser-python.mjs` | **6 / 6** pass: starter TODO; a wrong threshold (> 3) fails and the picture shows the missing branch; reference 29 / 29 and the picture matches; traceback; infinite loop stopped by the timeout, then Python recovers; draft survives reload and language switch |
-| `node scripts/check-media.mjs` | **151 / 151** pass: for each of the 8 films, codec, frame count = round(clock × 30), duration, full decode, render record and source hashes, clock hash and kind, soundtrack present and audible, every voice take in the mix, caption and chapter VTT; decoded frames vs a fresh `renderAt(t)` (PSNR ≥ 32 dB, measured 36–43 dB); exact frame map; slide PDFs with page numbers |
+| `node --test tests/*.test.mjs` | **35 / 35** pass. Domain checks: floor vs round midpoint, the worked example (0,0) → (3,1) by hand, all four quadrants, the degenerate cases (adjacent columns with an omitted piece; VHV equal to L-HV), input validation, canonical undirected edges and bend counting, `checkPath` (diagonal, jump, repeat, wrong ends, out of bounds), overflow against a frozen background, physical → GCell floor-and-clamp, partial construction and trace lines. Grading of all 8 challenges. Checkpoint answers are recomputed from the model. Content parity zh/en, the ten sections, quiz answers, the numbers stated in the prose, and 10–14 slides with notes. JS vs the Python reference on 400 seeded inputs, plus metamorphic checks: length = Manhattan, at most 2 bends, reversal keeps the edge set, and the background stays unchanged. The source course's Python and browser probes are reproduced (`docs/evidence/source-probes.json`). |
+| `python3 -m pytest -q tests/` | **7 / 7** pass. The reference passes all 35 cases and the untouched starter is all TODO. A diagonal shortcut, a ceil midpoint and a path that visits a corner twice are each rejected. Also checks that the browser bundle equals the sources, plus the hand goldens. |
+| `node tests/browser.mjs` (local server under `/global-routing-lesson05-z-pattern/`) | **20 / 20** pass. zh 1440, en 1024 and zh 390 load with no errors and no horizontal overflow, with ten sections in order. Lab checks: the default scene and its overflow, a pattern switch that explains the edge difference, adjacent columns, usage edit with undo, stepping with the pseudocode line, and the wall reported as blocked. Challenges c6 and c2 are graded from the lab. Film checks: the checkpoint stops, a wrong answer is held and a right answer continues; "Try this frame" hands off to the lab and back. A language switch keeps the lab state. |
+| `node tests/browser-python.mjs` | **6 / 6** pass. The starter is all TODO. A ceil midpoint fails and the picture shows the missing edges. The reference passes 35 / 35 and the picture matches. A runtime error shows its traceback. An infinite loop is stopped by the timeout and Python recovers. The draft survives a reload and a language switch. |
+| `node scripts/check-media.mjs` | **151 / 151** pass. For each of the 8 films it checks codec, frame count = round(clock × 30), duration, full decode, the render record with source hashes, clock hash and kind, a present and audible soundtrack, every voice take in the mix, and the caption and chapter VTT files. Decoded frames are compared with a fresh `renderAt(t)` (PSNR ≥ 32 dB; measured about 40–42 dB) along with the exact frame map. The slide PDFs are checked for page numbers. |
+| `npm run check:frames` | **98 frames, 0 issues**: no overlapping text, no text under 16.5 px, no text outside its board and no panel overflow. |
 
 ## Films
 
 | Film | Kind | zh | en | Audio |
 |---|---|---|---|---|
 | 科普 story | music | 3:09.8 (5695 frames) | 3:09.8 (5695) | "We Never (Remix)", Hi Noise / 秋成 (private file, not committed) |
-| 精讲 concise | voice | 2:56.4 (5292) | 2:39.4 (4781) | Qwen3-TTS serena / VoxCPM2 over the ducked original score |
-| 进阶 advanced | reading | 2:41.7 (4851) | 2:41.7 (4851) | original score |
-| 实验演示 lab | voice | 1:22.7 (2480) | 1:11.4 (2141) | same voices; screenshots of the real page (`scripts/record-walk.mjs`) |
+| 精讲 concise | voice | 5:26.8 (9804) | 5:00.8 (9023) | Qwen3-TTS serena / VoxCPM2 over the ducked original score |
+| 进阶 advanced | reading | 3:03.0 (5490) | 3:03.0 (5490) | original score |
+| 实验演示 lab | voice | 1:25.4 (2561) | 1:19.3 (2378) | same voices, with screenshots of the real page (`scripts/record-walk.mjs`) |
 
 ## Issues found and fixed during verification
 
-- The font subsets inherited from the baseline lacked about 120 characters used here (叶, 删, 拐, 弧 …), so text fell
-  back to a system font. Fonts were re-subset; the lab walkthrough was re-recorded and all eight films and both slide
-  decks were rebuilt afterwards.
-- The local test server did not serve `.wasm` with `application/wasm`, so Pyodide failed to start in tests; fixed in
-  `scripts/serve.mjs`.
-- A language switch lost the lab graph, because the lab's first change event overwrote the saved state; the saved
-  state is now read before the lab is created.
-- The browser Python test could read the result of the previous run; it now resets the state before each run.
+- The lab walkthrough screenshots were cut by smooth scrolling. The recorder now forces `scroll-behavior: auto` and
+  takes element screenshots.
+- Clicking an edge in the lab was blocked by the route polyline drawn on top of it. Route drawing now has
+  `pointer-events: none`, with the pins kept clickable.
+- The lab's total line used the big-number style and broke the layout in English. It is now a four-column grid.
+- `.defs.two` overflowed at 390 px and now uses `minmax(min(420px, 100%), 1fr)`.
+- The "edges" term figure highlighted an edge that was not on the route. It now uses (1,1)–(2,1).
+- The pseudocode slide wrapped. The code block was widened and the English comment shortened.
+- Frame check: in the concise film, the "L-HV" and "round" labels of the two comparison routes overlapped. Labels
+  are now spread along their paths and pushed apart if they still collide. In the a = b scene the "a" pin was
+  hidden under "b"; one wider pin now reads "a=b". "1 GCells" became "1 GCell". All films and slides were
+  re-rendered after this fix.
+- Two Chinese voiced films were re-rendered once the English takes were final, because the shared clock metadata
+  had changed.
 
 ## Not done / not claimed
 
-Byte-identical MP4 across machines; a listening review of the narration (an automatic Whisper round trip is
-provided in `scripts/voice/asr_check.py`; see `docs/voice-casting.md`); rebuilding the story soundtrack from the
-repository alone (the track is not committed); screen-reader testing with real assistive technology; a learner study.
+- Byte-identical MP4 output across machines.
+- A human listening review of the narration. An automatic Whisper round trip is provided in
+  `scripts/voice/asr_check.py`; see `docs/voice-casting.md`.
+- Rebuilding the story soundtrack from the repository alone, because the track is not committed.
+- Screen-reader testing with real assistive technology.
+- A learner study.
+
 Live-site checks are recorded in `docs/handoff-state.md` after deployment.
-
-## Revision 2026-12-08: open-lesson wording and film polish
-
-- Wording: films, narration, captions, slides, site text and docs now present the material as an open lesson built on the source course; the worked net/chip is "the example". Changed narration lines were re-voiced.
-- Film layout: boards frame the net bounding box at a larger font; every board label goes through a greedy placer that avoids wires, nodes and other labels; panel text is 28 px.
-- Lab walkthrough: recorded at 2× pixel density and zoomed per step to the part of the page being used; the Python step now runs the reference solution so the result cards are visible.
-- Encoding: libx264 CRF 18.
-- Checks: `npm run check:frames` reports 86 frames with 0 issues (text overlap, text below 16.5 px, text outside the board, panel overflow); `scripts/check-media.mjs` 151/151; browser and Pyodide tests pass; node unit tests and pytest pass.
-
-## Revision 2026-12-08 (later): in-film checkpoints and Try it panel
-
-- Each film stops at 2–3 key moments (11 per lesson) with a multiple-choice question placed at the end of the cue just before the film gives the answer. The film continues only after a correct answer; a wrong choice shows a hint. Seeking past an unanswered checkpoint returns to it. A "Pause for questions" switch turns this off.
-- Beside the video, a "Try it" panel holds a small interactive model for the current question; all its numbers come from `site/js/domain.js`, the same code as the lab.
-- `tests/checkpoints.test.mjs` checks every checkpoint's cue, answer index and zh/en text, and recomputes each stated answer with the domain code. `tests/browser.mjs` checks stop → wrong → right → continue, and the return to an unanswered checkpoint.

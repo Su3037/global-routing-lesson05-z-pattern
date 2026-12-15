@@ -11,11 +11,13 @@ Status of the project for whoever continues it. Updated at the end of each work 
 - Docs: assignment, source audit (with executed probes in `docs/evidence/`), model spec, algorithm, outline,
   style lock (+ screenshots and tokens), mechanism continuity, design credits, reproducibility, voice, presentation
   script, submission draft.
-- Films: see `docs/verification.md` for which films are rendered and checked.
+- Films: all 8 (story, concise, advanced, lab × zh, en) rendered and checked; see `docs/verification.md`.
+- Deployed with GitHub Pages (Source: GitHub Actions) at https://su3037.github.io/global-routing-lesson05-z-pattern/ ;
+  the `pages` workflow runs the browser and Pyodide tests against the live URL after each deploy.
 
 ## Not done / open
 
-- See the "Open items" list at the end of `docs/verification.md`.
+- See "Not done / not claimed" at the end of `docs/verification.md`.
 - The submission comment in `docs/submission-draft.md` has **not** been posted; post it only when the owner decides to
   submit.
 

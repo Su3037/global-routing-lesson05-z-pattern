@@ -50,8 +50,8 @@
     "poster": "media/concise.en.jpg",
     "vtt": "media/concise.en.vtt",
     "chapters": "media/concise.chapters.en.vtt",
-    "duration": 285.506,
-    "provisional": true
+    "duration": 300.777,
+    "provisional": false
    }
   }
  },
@@ -106,8 +106,8 @@
     "poster": "media/lab.en.jpg",
     "vtt": "media/lab.en.vtt",
     "chapters": "media/lab.chapters.en.vtt",
-    "duration": 81.411,
-    "provisional": true
+    "duration": 79.25,
+    "provisional": false
    }
   }
  }

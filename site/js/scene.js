@@ -57,7 +57,7 @@ const TXT = {
     th: {k: 'step', op: 'operation', seg: 'piece', edge: 'new edge', cells: 'cells so far', pattern: 'pattern', len: 'length', bends: 'bends', ov: 'overflow', added: 'added', mid: 'middle', path: 'path'},
     ops: {validate: 'validate', same: 'a = b', aligned: 'same row/column', mid: 'middle', step: 'one cell', zero: 'zero-length piece', done: 'done'},
     segName: ['piece 1', 'piece 2', 'piece 3'],
-    summary: (r) => `${r.path.length} GCells · ${r.length} edges · ${r.bends} bends`,
+    summary: (r) => { const pl = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`; return `${pl(r.path.length, "GCell")} · ${pl(r.length, "edge")} · ${pl(r.bends, "bend")}`; },
     vs: {same: 'same length, different edges', only: (k) => `only in this one: ${k}`},
     notes: {
       proof: ['each piece changes one coordinate, one cell per step → neighbours', 'the middle lies between the ends → x and y each monotone', 'steps = |Δx| + |Δy|: Manhattan distance, shortest', 'shortest ≠ uncongested; obstacles are not checked'],

@@ -82,5 +82,203 @@
   "sha256": "5f67b3cfde54e2a1a4d8f17f9649dbb8ae6993b40fb4f2f7e84ff6986732cdb3",
   "seed": 7,
   "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-1-en": {
+  "text": "The path has five G-cells, four edges and two bends. The corners are one zero and one one.",
+  "sha256": "f0086bab0b9b2971cb56a502f770609fff2b5df14c58ce7451272408633c9689",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-2-en": {
+  "text": "Bends are counted, not assumed: each change of direction is one bend.",
+  "sha256": "78b0b18b0fe990f2ac837b53216b949a318576d2dbf7d60d07d0a36453f9e3b9",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-1-en": {
+  "text": "The L and the Z both take four steps, but they use different edges.",
+  "sha256": "387ac1f8f63e56d1f886b0481e8917c111a4681696d61d367ca6613a72243e47",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-2-en": {
+  "text": "The Z uses the edge from one zero to one one; the L uses three zero to three one: the vertical piece is in a different column.",
+  "sha256": "bddd70008b280dbe73a10cd04de6164ab4b08c21b1275c8adcdc6562b06638d1",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-3-en": {
+  "text": "If the middle were rounded to two instead, the path would change again. The rule must be stated.",
+  "sha256": "275bf0aff17609b25410076f446ac6f9c0d19a15b0d99817471c9bb76da52073",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-1-en": {
+  "text": "Each piece changes one coordinate, one cell per step, so consecutive cells are always neighbouring G-cells.",
+  "sha256": "b217ab3204efa1a097da459b6d60538cefa452f677800ffae446b16efaabae8c",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-2-en": {
+  "text": "The middle lies between the ends, so x only moves one way, and so does y: the step count is exactly the Manhattan distance.",
+  "sha256": "9b5710c0538a121c7118e3ccb1896384724b507da7fb12453ace7c9762638bd9",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-3-en": {
+  "text": "That makes it shortest. It does not make it uncongested, nor obstacle-free.",
+  "sha256": "164ba22f7356e3044da908f1ba951ff1f4ced520f73624c67c7ed3e56fedc8a4",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k10-1-en": {
+  "text": "Computing the middle and the corners takes constant time. Expanding the path into L unit edges takes O of L time and space.",
+  "sha256": "9758cf7ec6eafb362617bf7a50b18e71616ff1cdb40b80470e01a184bd50cfb4",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k10-2-en": {
+  "text": "Updating usage with a hash map is also O of L; scanning the whole grid for total overflow is a separate cost, linear in the number of edges.",
+  "sha256": "f9634edc200a68502b47c27aa519c25aba250dee446ae7ece18e6a65dc084355",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k11-1-en": {
+  "text": "From zero zero to one two: m x is zero point five rounded down, which is zero, so piece one has length zero and is omitted.",
+  "sha256": "8fc7ced890b7d3113c41eaeac7e7ad71ebc7a4a3430e69690f37117b61e401ef",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k11-2-en": {
+  "text": "This path has only one bend. So the claim that a Z always has two bends is false.",
+  "sha256": "3789592a95d724f9441bf4910cf23dc1e176c3b816782b8562cc75601a1e1422",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k11-3-en": {
+  "text": "On the same row or column, go straight; when a equals b, the path is one G-cell with zero edges.",
+  "sha256": "6d5e4721fdfcf921c983232236856c7e8d59fb537e50d5cdd063d0ffc2352773",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k12-1-en": {
+  "text": "After adding the route, each of its edges gains one usage. Overflow is usage minus capacity, or zero if that is negative.",
+  "sha256": "72aea1236ba4b24ebf29d1d9c4876b5dc66bea33badd3f12d515b471f977a86b",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k12-2-en": {
+  "text": "A four by three grid, capacity one, with the edge from one zero to two zero already used once. The L uses it again: overflow one. The Z avoids it: overflow zero.",
+  "sha256": "5e08f7e46b246b747e0132910aa486d1375d639fae56d9f2df02e11bcc278fe4",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k12-3-en": {
+  "text": "Both patterns are compared against the same frozen background, never one after depositing the other.",
+  "sha256": "f8039436bed17566392d6320a5e6e72b10697e7ddc6f2ba7c86bf9ccd83eb249",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k13-1-en": {
+  "text": "Move the used edge to one zero to one one: now the Z overflows by one, and the L by zero.",
+  "sha256": "71bcaee6428b50bd70582cd054717db348275df7cffe1ca1d8d353fcbd815b01",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k13-2-en": {
+  "text": "A Z is not a universally better shape; it is one more candidate to compare.",
+  "sha256": "44b7dd8deb492071422c194d0a98acf88451c70627251c4906d51647e1284ec6",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k14-1-en": {
+  "text": "The source course's small chip: twelve by eight, cut into four by two G-cells of three by four, capacity two.",
+  "sha256": "6661a6ecac6c76d502c57728d15093e7e2cbd0e34b0607f26e3c3710f6255cb1",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k14-2-en": {
+  "text": "Pin coordinates are floor-divided and clamped: A lands in zero zero, D in two one.",
+  "sha256": "0ac5c5809dce8eac830159c5a9fcb021336d78a6bf41f6545cb782b83afc930d",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k14-3-en": {
+  "text": "Against the background left by the other nets, the Z from A to D adds one overflow, the L adds three.",
+  "sha256": "d882ce9942d6e212c6ecaa2c1879cfc3eb3c5f441ba297cc9e03a2ae0bfb436d",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k15-1-en": {
+  "text": "Z-shape routing: compute the middle, walk three pieces, drop zero-length ones, then count edges and bends.",
+  "sha256": "8eeb2697b74826cb40b426030aed8af4a93e6c12f55272fb387296241d2a14b3",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k15-2-en": {
+  "text": "It is shortest and fast, but it ignores congestion and obstacles. Compare candidates against the same background.",
+  "sha256": "ee9d9ad3f4b68dee9c67e3d2fe37242e008cd0cd2bce4fedcb68e2f58113f2b1",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k15-3-en": {
+  "text": "Go to the lab and build your own Z, step by step.",
+  "sha256": "3a5f009caf457e2b39fe7708790e1234521aa5d02c9c75cc6c73a5b2678204a6",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w01-1-en": {
+  "text": "This is the lab. On the left, an eight by six G-cell grid; the numbers on the edges are existing usage and capacity.",
+  "sha256": "6e03eeec872777f81856ae991a7aa30441f88f09084f041b8655774245f709cb",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w02-1-en": {
+  "text": "Choose H V H and round down: the middle column m x is marked with a dashed line, and the pseudocode on the right is highlighted in step.",
+  "sha256": "6f3c476577831c68629d584d5a4907f493cb801e2be60663334add65769bb492",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w03-1-en": {
+  "text": "Press Step: each step adds one unit edge, and the table records the piece, the new edge and the cells so far.",
+  "sha256": "35724b55d24a7d79e6312cbd1181462edc7b6885a76e5c5218e569be12e8cdf1",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w04-1-en": {
+  "text": "At the end, length, bends and overflow are recomputed from the path, not inferred from the pattern name.",
+  "sha256": "7b8a3015bdbe76d6a7484e6ffb65cae7e4d8fe41d16389ed2364f9d1e40ee433",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w05-1-en": {
+  "text": "Drag b next to a's column: piece one becomes zero-length and is omitted, and the bend count drops to one.",
+  "sha256": "918f27dde4790d5c0e81730b53fbda0c9eb7a984d5a947de813a4240398cb0dc",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w06-1-en": {
+  "text": "Click an edge and change its existing usage. The note says which edge made the overflow change.",
+  "sha256": "7feaf8d9205fe824b13d2a856552a216a3865b9e12052e6bd1111327b7757d98",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w07-1-en": {
+  "text": "The comparison table lists length, bends and overflow of all four patterns against the same frozen background.",
+  "sha256": "2977f0ee2d72a89e1348634c2b55c9bde11af0fe214a0fa112676997b8ff6575",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w08-1-en": {
+  "text": "Save a snapshot, change things, and compare before and after; the challenges grade the actual path and metrics.",
+  "sha256": "1eacaf15fd44a51527e7653c21ba86c45b08a5ab863907c5612159366b6ac379",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w09-1-en": {
+  "text": "Finally, online Python: the path your function returns is checked, drawn and compared edge by edge with the reference.",
+  "sha256": "0b2846e2f627d0f0d88fced0451cbee1facd37ec62ffdc67d6eb8bc9fa14a870",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
  }
 }

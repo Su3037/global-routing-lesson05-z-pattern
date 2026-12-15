@@ -103,11 +103,21 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
   // comparison routes (dashed), drawn under the main route, slightly offset so shared edges stay visible
   const poly = (path, off) => path.map(c => { const p = C(c); return `${n1(p.x + off)},${n1(p.y + off)}`; }).join(' ');
   const rw = compact ? 4 : 9;
+  const cmpLabels = [];
   for (const [i, cmp] of (view.compare ?? []).entries()) {
     if (!cmp?.path?.length) continue;
     const off = (i + 1) * (compact ? 4 : 8);
     parts.push(`<polyline points="${poly(cmp.path, off)}" fill="none" stroke="${cmp.color ?? ROUTE_COLOR.compare}" stroke-width="${n1(rw * 0.6)}" stroke-dasharray="${cmp.dash ?? (compact ? '5 4' : '12 9')}" stroke-linejoin="round" stroke-linecap="round" opacity=".95"/>`);
-    if (cmp.label && !compact) { const e = C(cmp.path[Math.floor(cmp.path.length / 2)]); parts.push(`<text x="${n1(e.x + off + 12)}" y="${n1(e.y + off + 28)}" font-family="Noto Sans SC" font-size="${Math.round(fs * 0.85)}" fill="${cmp.color ?? ROUTE_COLOR.compare}" stroke="${THEME.bg}" stroke-width="5" paint-order="stroke">${E(cmp.label)}</text>`); }
+    if (cmp.label && !compact) {
+      // spread labels of several comparison routes along their paths, then push down any that would collide
+      const nCmp = (view.compare ?? []).length, fsL = Math.round(fs * 0.85);
+      const e = C(cmp.path[Math.min(cmp.path.length - 1, Math.floor(cmp.path.length * (i + 1) / (nCmp + 1)))]);
+      let lx = e.x + off + 12, ly = e.y + off + 28;
+      const w = cmp.label.length * fsL * 0.62;
+      while (cmpLabels.some(b => lx < b.x + b.w && b.x < lx + w && Math.abs(ly - b.y) < fsL * 1.15)) ly += fsL * 1.2;
+      cmpLabels.push({x: lx, y: ly, w});
+      parts.push(`<text x="${n1(lx)}" y="${n1(ly)}" font-family="Noto Sans SC" font-size="${fsL}" fill="${cmp.color ?? ROUTE_COLOR.compare}" stroke="${THEME.bg}" stroke-width="5" paint-order="stroke">${E(cmp.label)}</text>`);
+    }
   }
   // main route
   if (view.path?.length) {
@@ -133,11 +143,14 @@ export function Board(view, {width = 840, height = 600, lang = 'zh', compact = f
     parts.push(`<text x="${n1(x)}" y="${n1(y)}" font-family="JetBrains Mono" font-size="${uf}" fill="${u.hot ? THEME.rose : THEME.muted}" text-anchor="${horiz ? 'middle' : 'start'}" stroke="${THEME.bg}" stroke-width="4" paint-order="stroke">${E(u.txt)}</text>`);
   }
   // endpoints a, b
+  // when a and b are the same GCell, one wider pin reads "a=b" (it drags as b)
+  const samePin = Array.isArray(sc.a) && Array.isArray(sc.b) && sc.a[0] === sc.b[0] && sc.a[1] === sc.b[1];
   for (const [name, c] of [['a', sc.a], ['b', sc.b]]) {
     if (!Array.isArray(c) || c[0] < 0 || c[1] < 0 || c[0] >= nx || c[1] >= ny) continue;
-    const p = C(c), r = compact ? 8 : 17;
-    parts.push(`<g${pickable ? ` class="pin" data-pin="${name}" tabindex="0" role="button" aria-label="${name} (${c[0]}, ${c[1]})"` : ''}><rect x="${n1(p.x - r)}" y="${n1(p.y - r)}" width="${2 * r}" height="${2 * r}" rx="3" fill="${THEME.gold}" stroke="${THEME.bg}" stroke-width="2"/>
-      <text x="${n1(p.x)}" y="${n1(p.y + (compact ? 4 : 7))}" font-family="Newsreader, Noto Serif SC" font-size="${compact ? 12 : 22}" fill="#081a22" text-anchor="middle" font-weight="600">${name}</text></g>`);
+    if (samePin && name === 'a') continue;
+    const p = C(c), r = compact ? 8 : 17, rx = samePin ? Math.round(r * 1.9) : r, txt = samePin ? 'a=b' : name;
+    parts.push(`<g${pickable ? ` class="pin" data-pin="${name}" tabindex="0" role="button" aria-label="${samePin ? 'a = b' : name} (${c[0]}, ${c[1]})"` : ''}><rect x="${n1(p.x - rx)}" y="${n1(p.y - r)}" width="${2 * rx}" height="${2 * r}" rx="3" fill="${THEME.gold}" stroke="${THEME.bg}" stroke-width="2"/>
+      <text x="${n1(p.x)}" y="${n1(p.y + (compact ? 4 : 7))}" font-family="Newsreader, Noto Serif SC" font-size="${compact ? 12 : 22}" fill="#081a22" text-anchor="middle" font-weight="600">${txt}</text></g>`);
     if (view.ghostA && name === 'a') { const q = C(view.ghostA); parts.push(`<rect x="${n1(q.x - r)}" y="${n1(q.y - r)}" width="${2 * r}" height="${2 * r}" rx="3" fill="none" stroke="${THEME.muted}" stroke-dasharray="3 3"/>`); }
   }
   // header

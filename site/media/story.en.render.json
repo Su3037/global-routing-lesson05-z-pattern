@@ -122,9 +122,9 @@
   "site/fonts/NotoSansSC-Regular.woff2": "f758c3ab171ab8aff3773c3d7a0fcc82828c1c0cfb383ce535374de7b9c3288f",
   "site/fonts/NotoSerifSC-Regular.woff2": "f43c3edfaeee0329887997d8315a83142d97f4c667f02fc0134539ccd8f3c8ba",
   "site/fonts/NotoSerifSC-SemiBold.woff2": "914ca1ee8b5b6de89757315af8fd971f58bfbbadd4047aa81e87fc52eb8b63a4",
-  "site/js/board.js": "b7f1aec559f045da7bafa2a6e96eb1085188b49dbd74f3841e7cb7d4ee8f20a9",
+  "site/js/board.js": "e0bd1692e07f3543a1384c1f516065376ef617386fae77de0dd80c7e907deb3b",
   "site/js/domain.js": "6806be04f0ae2cdac2f18127a0a17f45541bed51e2f592791c66b21584a22bf3",
-  "site/js/scene.js": "912f8da6580497f0a3731e5644bdff199c8af2494b6c3eb40aa2a8f8f56e741c",
+  "site/js/scene.js": "5f45e555b0f09aac46204fa37cb512abcaf69a8855a576d5a9e82835628b3134",
   "site/js/timeline.js": "442625af02c00bf7f5b05da51d508432d8f471b340cb9562950e41b8590c50ef",
   "site/render.html": "c05a296acbb6ac251d2b6228a4c333e6066c92e340e3c85c9db731a758055237"
  },
@@ -135,8 +135,8 @@
   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
   "platform": "linux-x64"
  },
- "mp4Sha256": "ee931ec2efaf718b8d1f883c1b927594d7f87041ad60e4a9fbb4e5f9a1b1be43",
- "bytes": 11446646,
- "wallSeconds": 491,
+ "mp4Sha256": "13209b2e9f5799bca56fadf983e8be2d7030d35be0647367f08cb45a37cdc4ae",
+ "bytes": 11446106,
+ "wallSeconds": 294,
  "pageErrors": []
 }

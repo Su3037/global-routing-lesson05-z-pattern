@@ -4,73 +4,79 @@ Four films, each in a Chinese and an English version, 1920×1080, 30 fps. Times 
 `site/data/films/<id>.clock.<lang>.json` (built by `scripts/build-films.mjs`). Every frame is `Scene(stateAt(t))`;
 boards are drawn by the same `Board()` as the lab. Caption text: `content/films/<id>.json` (source `tools/films_src.py`).
 
-## 科普 · 时钟在哪里分开 · Popular science · Where does the clock split?
+## 科普 · 换一个形状走线 · Popular science · Route it another shape
 
 cut to “We Never (Remix)（若如初见）”, Hi Noise / 秋成; cues start at fixed times in the track. Duration zh 3:09.8, en 3:09.8.
 
 | Ch | Cue | Scene | zh start | en start | Title | First line (zh) |
 |---|---|---|---|---|---|---|
-| 00 节拍 | s01 | beat | 0:00.0 | 0:00.0 | 节拍 · The beat | 芯片里每个寄存器，都要在同一拍收到时钟。 |
-| 00 节拍 | s02 | beat_tree | 0:10.8 | 0:10.8 | 一张网 · A network | 这些导线连成一棵树。 |
-| 01 一 · 看起来像 | s03 | three_looks | 0:17.4 | 0:17.4 | 三个“交点” · Three 'junctions' | 问题来了：时钟在哪里分开？ |
-| 01 一 · 看起来像 | s04 | title_story | 0:32.0 | 0:32.0 | 分支点 · Branch points |  |
-| 01 一 · 看起来像 | s05 | reveal_story | 0:40.6 | 0:40.6 | 看连接 · Look at the connections | 别看线条，看连接。 |
-| 01 一 · 看起来像 | s06 | crossing_story | 0:49.1 | 0:49.1 | 交叉 · The crossing | 交叉：两条线没有相连。 |
-| 02 二 · 数一数 | s07 | tee_story | 0:53.3 | 0:53.3 | T 形 · The T | T 形：三条边连到同一个点。 |
-| 02 二 · 数一数 | s08 | rule_story | 1:03.1 | 1:03.1 | 规则 · The rule | 度至少为 3，时钟就在这里分开。 |
-| 02 二 · 数一数 | s09 | scan_story | 1:08.2 | 1:08.2 | 扫一遍 · One pass | 每条边，给两端各加 1。 |
-| 03 三 · 一棵树 | s10 | mmm_story | 1:20.2 | 1:20.2 | 示例芯片 · The example chip | 示例芯片：一个源，六个 sink。 |
-| 03 三 · 一棵树 | s11 | mmm_hold | 1:37.2 | 1:37.2 | 五个分支点 · Five branch points | 它们就是分支点。 |
-| 04 四 · 规则 | s12 | fork_story | 1:42.5 | 1:42.5 | 源点也分叉？ · A forking source? | 如果源点自己就分成三路？ |
-| 04 四 · 规则 | s13 | dup_story | 1:59.3 | 1:59.3 | 重复的边 · A repeated edge | 同一条边画两遍，不会多出一个分叉。 |
-| 05 五 · 在芯片上 | s14 | chip_wide | 2:14.2 | 2:14.2 | 在真实芯片上 · On a real chip | 真实的时钟树有成千上万个节点。 |
-| 05 五 · 在芯片上 | s15 | end_story | 2:50.6 | 2:50.6 | 去实验台 · To the lab | 去实验台，亲手加一条边试试。 |
+| 00 拥挤的芯片 | s01 | city_story | 0:00.0 | 0:00.0 | 拥挤的芯片 · A crowded chip | 芯片上有成千上万条线要连。 |
+| 00 拥挤的芯片 | s02 | grid_story | 0:10.8 | 0:10.8 | 格子与容量 · Cells and capacity | 每个格子叫 GCell；每条格边只放得下几条线。 |
+| 01 一 · L 和 Z | s03 | l_story | 0:17.4 | 0:17.4 | 一个 L · An L | 从 a 到 b，最简单的是 L：只拐一次弯。 |
+| 01 一 · L 和 Z | s04 | title_story | 0:32.0 | 0:32.0 | Z 形布线 · Z-shape routing |  |
+| 01 一 · L 和 Z | s05 | z_story | 0:40.6 | 0:40.6 | 横、竖、横 · Across, up, across | Z：横、竖、横，三段。 |
+| 02 二 · 怎么画 Z | s06 | mid_story | 0:49.1 | 0:49.1 | 中点列 · The middle column | mx = ⌊(0 + 3) / 2⌋ = 1 |
+| 02 二 · 怎么画 Z | s07 | build_story | 0:53.3 | 0:53.3 | 一步一步 · Step by step | 先横着走到第 1 列， |
+| 02 二 · 怎么画 Z | s08 | len_story | 1:03.1 | 1:03.1 | 一样长 · Just as long | Z 和 L 一样长：都是 4 步。 |
+| 03 三 · 量一量 | s09 | compare_story | 1:08.2 | 1:08.2 | 换形状，换格边 · New shape, new edges | 同样的长度，用的格边不同。 |
+| 03 三 · 量一量 | s10 | hurts_story | 1:20.2 | 1:20.2 | Z 不总是更好 · Z is not always better | 可是 Z 不总是更好。 |
+| 04 四 · 例外 | s11 | adj_story | 1:37.2 | 1:37.2 | 只剩一个弯 · Only one bend left | 相邻两列：第一段长 0，只剩一个弯。 |
+| 04 四 · 例外 | s12 | wall_story | 1:42.5 | 1:42.5 | 一堵墙 · A wall | 如果中间有一堵墙？ |
+| 04 四 · 例外 | s13 | round_story | 1:59.3 | 1:59.3 | 取整也有讲究 · Rounding matters | 中点怎么取整，决定竖线走哪一列。 |
+| 05 五 · 下一步 | s14 | chip_story | 2:14.2 | 2:14.2 | 在真实芯片上 · On a real chip | 真实的布线器先试 L 和 Z 这样的快速形状， |
+| 05 五 · 下一步 | s15 | end_story | 2:50.6 | 2:50.6 | 去实验台 · To the lab | 去实验台，拖动 b 试试。 |
 
-## 精讲 · 分支点提取 · Concise · Branch-point extraction
+## 精讲 · Z 形模式布线 · Concise · Z-shape pattern routing
 
-narrated (synthetic: zh Qwen3-TTS serena, en VoxCPM2 designed voice); each cue's clock is set by the measured takes. Duration zh 2:55.2, en 2:38.9.
-
-| Ch | Cue | Scene | zh start | en start | Title | First line (zh) |
-|---|---|---|---|---|---|---|
-| 01 问题 | k01 | title | 0:00.0 | 0:00.0 | 开场 · Opening | 这一讲：在时钟树里，找出时钟分开的地方，也就是分支点。 |
-| 01 问题 | k02 | looks | 0:16.5 | 0:11.7 | 看起来都像 · They all look alike | 看这三处：一个拐角，一个交叉，一个 T 形。 |
-| 02 图与度 | k03 | terms | 0:39.5 | 0:26.9 | 节点、边、度 · Nodes, edges, degree | 把时钟网络写成图：点叫节点，导线叫边，每条边连两个节点。 |
-| 02 图与度 | k04 | classes | 0:59.5 | 0:43.7 | 按度分类 · Classify by degree | 度为 1：叶子，时钟走到这里就结束。 |
-| 03 一个例子 | k05 | tee | 1:19.2 | 1:03.5 | T 形例子 · The T example | T 形例子：节点 S、J、A、B，三条边。 |
-| 04 算法 | k06 | scan | 1:39.2 | 1:22.4 | 扫一遍边 · One pass over the edges | 算法只需扫一遍边：每条边，给它两个端点的度各加 1。 |
-| 04 算法 | k07 | fork | 1:58.7 | 1:42.9 | 源点算不算 · Does the source count? | 如果源点自己就分成三路，它算不算分支点？ |
-| 05 示例的树 | k08 | mmm | 2:15.4 | 2:02.6 | 示例芯片 · The example chip | 回到示例芯片：12 乘 8，源点在 6、4，六个 sink。 |
-| 06 小结 | k09 | takeaway | 2:33.1 | 2:20.6 | 小结 · Summary | 第一，数连接，不数线条的交叉。 |
-
-## 进阶 · 约定与陷阱 · Advanced · Conventions and traps
-
-silent reading film with the original score; captions timed by reading speed. Duration zh 2:42.1, en 2:42.1.
+narrated (synthetic: zh Qwen3-TTS serena, en VoxCPM2 designed voice); each cue's clock is set by the measured takes. Duration zh 5:26.8, en 5:00.8.
 
 | Ch | Cue | Scene | zh start | en start | Title | First line (zh) |
 |---|---|---|---|---|---|---|
-| 01 几何不是连接 | a01 | title | 0:00.0 | 0:00.0 | 进阶：约定与陷阱 · Advanced: conventions and traps | 精讲片给出了算法。这一片问：哪些地方容易数错？ |
-| 01 几何不是连接 | a02 | crossing | 0:12.3 | 0:12.3 | 交叉不是交点 · A crossing is not a junction | 两条线段在 (0, 0) 相交，可没有共同的节点。 |
-| 01 几何不是连接 | a03 | move | 0:31.8 | 0:31.8 | 移动不改变度 · Moving does not change degree | 把 J 拖到别处：线条全变了，可边还是那三条。 |
-| 02 数据的陷阱 | a04 | duplicate | 0:44.3 | 0:44.3 | 重复的边 · Duplicate edges | 链 S–J–A 里，把 J–A 再写一遍：直接计数，J 的度变成 3。 |
-| 02 数据的陷阱 | a05 | metadata | 1:02.9 | 1:02.9 | 只有标签的 tap · A tap that is only a label | 数据里声明了一个 tap 在 (9, 9)，可没有任何边连到它。 |
-| 03 三份源码 | a06 | sources | 1:17.3 | 1:17.3 | 三份源码，三种答案 · Three sources, three answers | 原始开源课程里，分支点有三种写法。 |
-| 03 三份源码 | a07 | sources_table | 1:37.0 | 1:37.0 | 同一组例子 · The same examples | 链：只有 Python 帮手返回 J。源点分叉：只有浏览器代码返回 S。 |
-| 04 边界 | a08 | cycle | 1:52.8 | 1:52.8 | 不是树的图 · Graphs that are not trees | 在 T 形里加一条 A–B：出现一个环，边数不再等于节点数减 1。 |
-| 04 边界 | a09 | limits | 2:07.6 | 2:07.6 | 它不能告诉你什么 · What it cannot tell you | 分支点只说明时钟在哪里分开。 |
-| 04 边界 | a10 | takeaway | 2:24.3 | 2:24.3 | 小结 · Summary | 数连接，不数几何；先校验、去重，再计数。 |
+| 01 问题 | k01 | title | 0:00.0 | 0:00.0 | 开场 · Opening | 这一讲：Z 形模式布线。给定两个端点，用横、竖、横三段，构造一条全局布线路径。 |
+| 01 问题 | k02 | problem | 0:21.1 | 0:18.4 | GCell 与格边 · GCells and edges | 全局布线把芯片切成粗网格，每个格子叫 GCell，坐标是列 x、行 y。 |
+| 01 问题 | k03 | lshape | 0:50.6 | 0:44.4 | 先看 L · First, the L | 最简单的模式是 L：先横后竖，只拐一个弯。从 (0, 0) 到 (3, 1)，L 走 4 步。 |
+| 02 构造 | k04 | orient | 1:12.8 | 1:01.0 | 两种 Z · Two kinds of Z | HVH：横、竖、横，竖段在中点列 mx。VHV：竖、横、竖，横段在中点行 my。 |
+| 02 构造 | k05 | mid | 1:36.0 | 1:22.8 | 算中点 · Compute the middle | 例子：a = (0, 0)，b = (3, 1)。mx = ⌊(0 + 3) / 2⌋ = ⌊1.5⌋ = 1。 |
+| 02 构造 | k06 | build | 1:55.5 | 1:37.5 | 逐格走 · Walk cell by cell | 第一段：横着从 (0, 0) 走到 (1, 0)，加 1 条边。 |
+| 02 构造 | k07 | table | 2:17.7 | 1:56.0 | 执行表 · The execution table | 路径一共 5 个 GCell、4 条边、2 个弯。拐点在 (1, 0) 和 (1, 1)。 |
+| 02 构造 | k08 | vsl | 2:30.4 | 2:09.8 | 和 L 比 · Compared with the L | L 和 Z 都走 4 步，可用到的格边不同。 |
+| 03 为什么对 | k09 | proof | 2:48.4 | 2:31.1 | 为什么对 · Why it is correct | 每一段只改一个坐标，每一步只走一格，所以路径上相邻两格总是相邻的 GCell。 |
+| 03 为什么对 | k10 | complexity | 3:16.8 | 2:52.7 | 复杂度 · Complexity | 算中点和角点是常数时间。把路径展开成 L 条单位边，需要 O(L) 的时间和空间。 |
+| 04 退化情况 | k11 | degenerate | 3:35.3 | 3:10.6 | 退化情况 · Degenerate cases | 从 (0, 0) 到 (1, 2)：mx = ⌊0.5⌋ = 0，第一段长度为 0，被省略。 |
+| 05 溢出 | k12 | overflow | 4:00.1 | 3:33.7 | 占用与溢出 · Usage and overflow | 路线加进去之后，每条边的占用加 1。溢出 = max(0, 占用 − 容量)。 |
+| 05 溢出 | k13 | hurts | 4:26.1 | 4:01.3 | 反过来 · The reverse | 把已占用的边换成 (1,0)–(1,1)：现在 Z 溢出 1，L 溢出 0。 |
+| 05 溢出 | k14 | source | 4:40.9 | 4:14.4 | 源课程的例子 · The source example | 源课程的小芯片：12 × 8，切成 4 × 2 个 GCell，每格 3 × 4，容量 2。 |
+| 06 小结 | k15 | takeaway | 5:05.9 | 4:38.4 | 小结 · Summary | Z 形布线：算中点，走三段，省掉零长度段，再数边和弯。 |
 
-## 实验演示 · 分支点实验台 · Lab walkthrough · The branch-point lab
+## 进阶 · 约定、反例与边界 · Advanced · Conventions, counterexamples, limits
 
-narrated (synthetic: zh Qwen3-TTS serena, en VoxCPM2 designed voice); each cue's clock is set by the measured takes. Duration zh 1:22.5, en 1:11.3.
+silent reading film with the original score; captions timed by reading speed. Duration zh 3:03.0, en 3:03.0.
 
 | Ch | Cue | Scene | zh start | en start | Title | First line (zh) |
 |---|---|---|---|---|---|---|
-| 01 实验台 | w01 | walk | 0:00.0 | 0:00.0 | 打开实验台 · Open the lab | 这是实验台。左边是示例芯片上的时钟树，右边是每个节点的度数表。 |
-| 01 实验台 | w02 | walk | 0:08.9 | 0:08.7 | 选一个节点 · Select a node | 点一个节点，连到它的边会亮起来，表里写出它的度和理由。 |
-| 02 扫描 | w03 | walk | 0:16.7 | 0:14.7 | 单步扫描 · Step the scan | 按“单步”，每处理一条边，它的两个端点各加 1；没扫完时，表上标着部分计数。 |
-| 02 扫描 | w04 | walk | 0:29.9 | 0:22.4 | 扫完 · Finish the scan | 扫完所有边，度至少为 3 的节点被标成分支点，度数之和等于边数的两倍。 |
-| 03 改图 | w05 | walk | 0:39.1 | 0:30.3 | 移动节点 · Move a node | 在“移动”模式下拖动一个节点：图形变了，度数和分支点都不变。 |
-| 03 改图 | w06 | walk | 0:47.8 | 0:37.5 | 改连接 · Edit connections | 切到“改连接”，选两个节点加一条边：表格立刻重算，并说明是哪条边改变了谁的度。 |
-| 03 改图 | w07 | walk | 0:56.8 | 0:47.2 | 树检查 · Tree check | 多了一条边就出现了环，树检查变成不通过；按撤销即可恢复。 |
-| 04 规则与挑战 | w08 | walk | 1:03.5 | 0:53.2 | 源点与对照 · Source rule and comparison | 打开“包含源点”，或对照上游 Python 帮手：它们单独显示，不改变严格答案。 |
-| 04 规则与挑战 | w09 | walk | 1:11.8 | 1:01.5 | 挑战与 Python · Challenges and Python | 最后去挑战区和在线 Python：你写的函数算出的度数，会直接画到下面的小图上。 |
+| 01 命名与取整 | a01 | title | 0:00.0 | 0:00.0 | 进阶：约定与反例 · Advanced: conventions and counterexamples | 精讲片给出了算法。这一片问：哪些说法经不起一个小反例？ |
+| 01 命名与取整 | a02 | names | 0:12.5 | 0:12.5 | 名字的对应 · Matching the names | 源课程的 Python 里，prefer = "HZ" 表示先横；其他任何字符串都走先竖的分支。 |
+| 01 命名与取整 | a03 | rounding | 0:36.0 | 0:36.0 | floor 还是 round · Floor or round | 源课程有两份实现：Python 用 (ax + bx) // 2，浏览器用 Math.round。 |
+| 02 退化 | a04 | zero | 0:57.2 | 0:57.2 | 零长度段 · Zero-length pieces | “不在同一行同一列，就一定有三段、两个弯”？ |
+| 02 退化 | a05 | twoRows | 1:15.6 | 1:15.6 | 只有两行的网格 · A grid with two rows | 源课程的小芯片只有 2 行。VHV 的中点行 my = ⌊(0 + 1) / 2⌋ = 0。 |
+| 02 退化 | a06 | reverse | 1:35.4 | 1:35.4 | 反向与对称 · Reversal and symmetry | 把 a 和 b 对调：floor((ax + bx) / 2) 不变，所以用到的边集合不变，只是顺序反了。 |
+| 02 退化 | a07 | custom | 1:53.0 | 1:53.0 | 自选中点（扩展） · A chosen middle (extension) | 让学习者自己选中点列，是一个扩展，不是本课的 Z 构造。 |
+| 03 比较的公平 | a08 | frozen | 2:08.1 | 2:08.1 | 冻结的背景 · A frozen background | 比较两种模式，要用同一个背景占用和同一个容量。 |
+| 03 比较的公平 | a09 | wall | 2:25.3 | 2:25.3 | 一堵墙 · A wall | 第 3 列的 0–3 行被挡住，只在第 4 行留了缺口。 |
+| 04 边界 | a10 | limits | 2:44.5 | 2:44.5 | 它不能告诉你什么 · What it cannot tell you | 只处理两个引脚；多引脚线网要先拆分或用别的方法。 |
+
+## 实验演示 · Z 形布线实验台 · Lab walkthrough · The Z-routing lab
+
+narrated (synthetic: zh Qwen3-TTS serena, en VoxCPM2 designed voice); each cue's clock is set by the measured takes. Duration zh 1:25.3, en 1:19.2.
+
+| Ch | Cue | Scene | zh start | en start | Title | First line (zh) |
+|---|---|---|---|---|---|---|
+| 01 实验台 | w01 | walk | 0:00.0 | 0:00.0 | 打开实验台 · Open the lab | 这是实验台。左边是 8 乘 6 的 GCell 网格，格边上的数字是已有占用和容量。 |
+| 01 实验台 | w02 | walk | 0:09.4 | 0:10.2 | 模式与中点 · Pattern and midpoint | 选择 HVH 和向下取整：中点列 mx 用虚线标出，右边的伪代码同步高亮。 |
+| 02 单步构造 | w03 | walk | 0:19.8 | 0:19.9 | 单步构造 · Step the construction | 按“单步”：每一步只加一条单位边，执行表记下当前段、新的边和走过的格子。 |
+| 02 单步构造 | w04 | walk | 0:28.9 | 0:29.1 | 走完 · Finish | 走完以后，长度、弯数和溢出都按路径重新计算，不是从模式名推出来的。 |
+| 03 改输入 | w05 | walk | 0:37.7 | 0:37.6 | 拖动端点 · Drag an endpoint | 把 b 拖到相邻的一列：第一段变成零长度，被省略，弯数变成 1。 |
+| 03 改输入 | w06 | walk | 0:49.5 | 0:45.5 | 改背景占用 · Change background usage | 点一条格边，改它的已有占用。说明栏写出：溢出变了，是因为哪条边。 |
+| 04 比较与练习 | w07 | walk | 0:57.5 | 0:52.4 | 比较模式 · Compare patterns | 比较表对着同一个冻结背景，列出四种模式的长度、弯数和溢出。 |
+| 04 比较与练习 | w08 | walk | 1:06.2 | 1:00.6 | 快照与挑战 · Snapshot and challenges | 存一个快照，改完再对比前后差别；挑战区按真实路径和指标判分。 |
+| 04 比较与练习 | w09 | walk | 1:13.7 | 1:09.3 | 在线 Python · Online Python | 最后是在线 Python：你的函数返回的路径会被检查、画出来，并和参考答案逐边比较。 |
