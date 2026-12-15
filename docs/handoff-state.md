@@ -26,3 +26,9 @@ Status of the project for whoever continues it. Updated at the end of each work 
 `docs/REPRODUCIBILITY.md` lists every command. Voice takes resume where they stopped
 (`scripts/voice/render-voice.py` only renders missing lines); then `node scripts/build-films.mjs`, render the films,
 `node scripts/check-media.mjs`, and run the tests.
+
+## Live-site check (2026-12-15)
+
+Against https://su3037.github.io/global-routing-lesson05-z-pattern/ after the deploy of `06b4e31`:
+`node tests/browser.mjs --base <url>` 20 / 20 pass; `SITE_URL=<url> node tests/browser-python.mjs` 6 / 6 pass;
+films, slides (PDF, PPTX) and the Python zip are served (HTTP 200). The `pages` workflow's own live verify job passed.
