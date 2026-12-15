@@ -1,0 +1,32 @@
+// Generate exercises/python/fixtures/cases.json, with expected values from domain.js and hand goldens.
+import {readFileSync, writeFileSync} from 'node:fs';
+import {prepareFixtures, route, sceneInput, midpoint, metrics, comparePatterns, edgeCells} from '../site/js/domain.js';
+const F = prepareFixtures(JSON.parse(readFileSync(new URL('../fixtures/z-fixtures.json', import.meta.url))));
+const cases = [];
+const add = (name, fn, args, expect, extra = {}) => cases.push({name, fn, args, expect, ...extra});
+const edgesOut = keys => keys.map(edgeCells);
+const bgOut = sc => sc.background.map(u => [u.edge, u.usage]);
+for (const [u, v, p] of [[0, 3, 'floor'], [0, 3, 'round'], [1, 4, 'floor'], [1, 4, 'round'], [0, 4, 'floor'], [3, 0, 'floor'], [2, 2, 'round']]) add(`midpoint(${u}, ${v}, '${p}')`, 'midpoint', {u, v, policy: p}, midpoint(u, v, p));
+add("midpoint rejects policy 'ceil'", 'midpoint', {u: 0, v: 3, policy: 'ceil'}, null, {raises: true});
+const zc = (id, over = {}) => { const s = F[id]; const inp = sceneInput(s, over); add(`z_route · ${s.title.en}${over.pattern ? ` · ${over.pattern}` : ''}${over.policy ? ` · ${over.policy}` : ''}`, 'z_route', {a: s.a, b: s.b, orientation: inp.pattern, policy: inp.policy}, route(inp).path); };
+zc('odd'); zc('oddRound'); zc('odd', {pattern: 'VHV'}); zc('even'); zc('evenV'); zc('adj'); zc('row'); zc('same'); zc('reverse'); zc('diag'); zc('transfer'); zc('wall'); zc('source');
+add("z_route rejects the legacy name 'HZ'", 'z_route', {a: [0, 0], b: [3, 1], orientation: 'HZ'}, null, {raises: true});
+add('path_to_edges · worked example', 'path_to_edges', {path: route(sceneInput(F.odd)).path}, edgesOut(route(sceneInput(F.odd)).edges));
+add('path_to_edges · reversed (same edges, reverse order)', 'path_to_edges', {path: route(sceneInput(F.reverse)).path}, edgesOut(route(sceneInput(F.reverse)).edges));
+add('path_to_edges rejects a diagonal step', 'path_to_edges', {path: [[0, 0], [1, 1], [2, 1]]}, null, {raises: true});
+const rm = (id, pattern) => { const s = F[id]; const r = route(sceneInput(s, {pattern})); const m = metrics(r.edges, s.background, s.capacity, s.grid);
+  add(`route_metrics · ${s.title.en} · ${pattern}`, 'route_metrics', {path: r.path, background: bgOut(s), capacity: s.capacity, grid: [s.grid.nx, s.grid.ny]}, {length: r.length, bends: r.bends, total: m.total, max: m.max, count: m.count}); };
+rm('helps', 'LHV'); rm('helps', 'HVH'); rm('hurts', 'HVH'); rm('source', 'LHV'); rm('source', 'HVH'); rm('city', 'VHV');
+const cp = id => { const s = F[id]; const c = comparePatterns({grid: s.grid, a: s.a, b: s.b, background: s.background, capacity: s.capacity});
+  add(`compare_patterns · ${s.title.en}`, 'compare_patterns', {a: s.a, b: s.b, background: bgOut(s), capacity: s.capacity, grid: [s.grid.nx, s.grid.ny]}, Object.fromEntries(c.map(r => [r.pattern, {length: r.length, bends: r.bends, total: r.total, max: r.max, count: r.count}]))); };
+cp('helps'); cp('hurts'); cp('repair'); cp('source');
+// hand goldens: these must agree with the model, or generation fails
+const must = (c, v) => { const x = cases.find(y => y.name === c); if (!x) throw new Error(`missing ${c}`); if (JSON.stringify(x.expect) !== JSON.stringify(v)) throw new Error(`golden ${c}: ${JSON.stringify(x.expect)}`); };
+must("midpoint(0, 3, 'floor')", 1); must("midpoint(0, 3, 'round')", 2); must("midpoint(1, 4, 'round')", 3);
+must('z_route · Odd midpoint: (0,0) → (3,1)', [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1]]);
+must('z_route · Adjacent columns: (0,0) → (1,2)', [[0, 0], [0, 1], [0, 2], [1, 2]]);
+must('z_route · The same GCell', [[1, 1]]);
+must('z_route · Odd midpoint: (0,0) → (3,1) · VHV', [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1]]);
+must('route_metrics · Z helps: (1,0)–(2,0) already used · LHV', {length: 5, bends: 1, total: 1, max: 1, count: 1});
+writeFileSync(new URL('../exercises/python/fixtures/cases.json', import.meta.url), JSON.stringify({cases}, null, 1) + '\n');
+console.log(`${cases.length} cases`);

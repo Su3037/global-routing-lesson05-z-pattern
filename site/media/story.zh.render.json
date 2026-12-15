@@ -1,0 +1,142 @@
+{
+ "output": "site/media/story.zh.mp4",
+ "lang": "zh",
+ "start": 0,
+ "end": 189.823,
+ "fps": 30,
+ "frames": 5695,
+ "width": 1920,
+ "height": 1080,
+ "crf": 20,
+ "codec": "h264",
+ "pixFmt": "yuv420p",
+ "durationProbe": 189.833333,
+ "film": "story",
+ "clockId": "story.zh",
+ "clockKind": "music",
+ "clockDuration": 189.823,
+ "clockSha256": "edf9d99bc6e5a0b4d4aa799c39bca02e106041ae51b1bdbf70e120058bee943c",
+ "audio": {
+  "film": "story",
+  "lang": "zh",
+  "duration": 189.823,
+  "audio": "music",
+  "track": "We Never (Remix)（若如初见） · Hi Noise / 秋成",
+  "sourceSha256": "4f8c36a77cf279efa063d3024ea14e027cf40af9508be1892e97b29e6f95b0b9",
+  "inRepository": false,
+  "wavSha256": "dcac108f496514083085eaf87caa9e5b150aa0fd6d179101dd0f11f109336392"
+ },
+ "timeOfFrame": "start + frameIndex / fps",
+ "cueFrames": [
+  {
+   "id": "s01",
+   "firstFrame": 0,
+   "lastFrame": 322
+  },
+  {
+   "id": "s02",
+   "firstFrame": 323,
+   "lastFrame": 522
+  },
+  {
+   "id": "s03",
+   "firstFrame": 523,
+   "lastFrame": 960
+  },
+  {
+   "id": "s04",
+   "firstFrame": 961,
+   "lastFrame": 1217
+  },
+  {
+   "id": "s05",
+   "firstFrame": 1218,
+   "lastFrame": 1471
+  },
+  {
+   "id": "s06",
+   "firstFrame": 1472,
+   "lastFrame": 1598
+  },
+  {
+   "id": "s07",
+   "firstFrame": 1599,
+   "lastFrame": 1894
+  },
+  {
+   "id": "s08",
+   "firstFrame": 1895,
+   "lastFrame": 2045
+  },
+  {
+   "id": "s09",
+   "firstFrame": 2046,
+   "lastFrame": 2404
+  },
+  {
+   "id": "s10",
+   "firstFrame": 2405,
+   "lastFrame": 2915
+  },
+  {
+   "id": "s11",
+   "firstFrame": 2916,
+   "lastFrame": 3074
+  },
+  {
+   "id": "s12",
+   "firstFrame": 3075,
+   "lastFrame": 3578
+  },
+  {
+   "id": "s13",
+   "firstFrame": 3579,
+   "lastFrame": 4024
+  },
+  {
+   "id": "s14",
+   "firstFrame": 4025,
+   "lastFrame": 5117
+  },
+  {
+   "id": "s15",
+   "firstFrame": 5118,
+   "lastFrame": 5694
+  }
+ ],
+ "sources": {
+  "site/css/film.css": "c28269956391089bd8d9f5013b430857006d5c9b58b1daeb7c2893dabe364d97",
+  "site/css/fonts.css": "4f54c21456413d07b1e91ab4218985dc58c6b8c838ea3003bbbbc77c444344a3",
+  "site/data/films/story.clock.zh.json": "edf9d99bc6e5a0b4d4aa799c39bca02e106041ae51b1bdbf70e120058bee943c",
+  "site/data/films/story.json": "763b0431f16e705641828627a7b4716717ddc867275ddc859559c84271cb3728",
+  "site/data/fixtures.json": "f15420104f72c233079961973dabd9b3d5efff345e435d3c35cb83dbbf0765a8",
+  "site/fonts/JetBrainsMono-Bold.woff2": "dddd9541d7c9245fbcfd6d41790d614ce645aecf90fade176aef7ada6edb964d",
+  "site/fonts/JetBrainsMono-Regular.woff2": "7693c3ec5c59444c408641a66f68535d6d10e162b9786c9a6d08c94ac1b5e344",
+  "site/fonts/Newsreader-Italic.woff2": "67a84221c778de1498d6f3a6b0571980eb4dc29ba2d2a4d9081d407d2dc52b54",
+  "site/fonts/Newsreader-Medium.woff2": "cb3e9eb516fb93bb07a3ba8a27dc5c179183f56b09db8fd23c994c37096e4fea",
+  "site/fonts/Newsreader-Regular.woff2": "f98f7cfa2d428a88201d6bbee007a68c2ee42e982bf89c3ede8533c6789a862c",
+  "site/fonts/NotoSans-Italic.woff2": "4985f86c0e570a6ff6fa49a3e5025ac666e4e2b7b7eac5dc8cdc26957e4e3e62",
+  "site/fonts/NotoSans-Regular.woff2": "35dcee6ce9dba7cfadd3c0e6d64625e882d02a73319a97b84fd3553215e24c06",
+  "site/fonts/NotoSans-SemiBold.woff2": "fa43d846ba036c1ec7043dbc21a159dcca2603ec98c09a4ebce4fe281aad9293",
+  "site/fonts/NotoSansSC-Bold.woff2": "5c4b54c3e00c41e9823c3c5a3f14d557d5bbf1e99cbc9ff9c3abd554236b319b",
+  "site/fonts/NotoSansSC-Regular.woff2": "f758c3ab171ab8aff3773c3d7a0fcc82828c1c0cfb383ce535374de7b9c3288f",
+  "site/fonts/NotoSerifSC-Regular.woff2": "f43c3edfaeee0329887997d8315a83142d97f4c667f02fc0134539ccd8f3c8ba",
+  "site/fonts/NotoSerifSC-SemiBold.woff2": "914ca1ee8b5b6de89757315af8fd971f58bfbbadd4047aa81e87fc52eb8b63a4",
+  "site/js/board.js": "b7f1aec559f045da7bafa2a6e96eb1085188b49dbd74f3841e7cb7d4ee8f20a9",
+  "site/js/domain.js": "6806be04f0ae2cdac2f18127a0a17f45541bed51e2f592791c66b21584a22bf3",
+  "site/js/scene.js": "912f8da6580497f0a3731e5644bdff199c8af2494b6c3eb40aa2a8f8f56e741c",
+  "site/js/timeline.js": "442625af02c00bf7f5b05da51d508432d8f471b340cb9562950e41b8590c50ef",
+  "site/render.html": "c05a296acbb6ac251d2b6228a4c333e6066c92e340e3c85c9db731a758055237"
+ },
+ "environment": {
+  "node": "v22.23.5",
+  "playwright": "1.63.0",
+  "chromium": "158.0.8127.88",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "platform": "linux-x64"
+ },
+ "mp4Sha256": "15a61bdab5e08cbea735973a48d69516d11216004fd0d57cb7b9dea29dbbaca3",
+ "bytes": 11448558,
+ "wallSeconds": 477,
+ "pageErrors": []
+}

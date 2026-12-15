@@ -1,0 +1,138 @@
+{
+ "id": "lab.en",
+ "film": "lab",
+ "lang": "en",
+ "provisional": true,
+ "scriptSha256": "9b39809bcbb6c4e15f384bae43dbfcfc713565fa458b2d1a0ea01bb8be765035",
+ "kind": "voice",
+ "rule": {
+  "pause": 0.55,
+  "offset": 0.2,
+  "minLine": 1.6,
+  "lead": 0.6,
+  "tail": 0.8,
+  "lastTail": 2.5
+ },
+ "duration": 81.411,
+ "segments": [
+  {
+   "id": "w01",
+   "chapter": "01",
+   "start": 0,
+   "end": 8.622,
+   "sceneEnd": 9.422,
+   "lines": [
+    {
+     "start": 0.6,
+     "end": 8.622
+    }
+   ]
+  },
+  {
+   "id": "w02",
+   "chapter": "01",
+   "start": 9.422,
+   "end": 17.489,
+   "sceneEnd": 18.289,
+   "lines": [
+    {
+     "start": 9.422,
+     "end": 17.489
+    }
+   ]
+  },
+  {
+   "id": "w03",
+   "chapter": "02",
+   "start": 18.289,
+   "end": 27.089,
+   "sceneEnd": 27.889,
+   "lines": [
+    {
+     "start": 18.289,
+     "end": 27.089
+    }
+   ]
+  },
+  {
+   "id": "w04",
+   "chapter": "02",
+   "start": 27.889,
+   "end": 36.022,
+   "sceneEnd": 36.822,
+   "lines": [
+    {
+     "start": 27.889,
+     "end": 36.022
+    }
+   ]
+  },
+  {
+   "id": "w05",
+   "chapter": "03",
+   "start": 36.822,
+   "end": 43.844,
+   "sceneEnd": 44.644,
+   "lines": [
+    {
+     "start": 36.822,
+     "end": 43.844
+    }
+   ]
+  },
+  {
+   "id": "w06",
+   "chapter": "03",
+   "start": 44.644,
+   "end": 52.556,
+   "sceneEnd": 53.356,
+   "lines": [
+    {
+     "start": 44.644,
+     "end": 52.556
+    }
+   ]
+  },
+  {
+   "id": "w07",
+   "chapter": "04",
+   "start": 53.356,
+   "end": 60.6,
+   "sceneEnd": 61.4,
+   "lines": [
+    {
+     "start": 53.356,
+     "end": 60.6
+    }
+   ]
+  },
+  {
+   "id": "w08",
+   "chapter": "04",
+   "start": 61.4,
+   "end": 68.867,
+   "sceneEnd": 69.667,
+   "lines": [
+    {
+     "start": 61.4,
+     "end": 68.867
+    }
+   ]
+  },
+  {
+   "id": "w09",
+   "chapter": "04",
+   "start": 69.667,
+   "end": 78.911,
+   "sceneEnd": 81.411,
+   "lines": [
+    {
+     "start": 69.667,
+     "end": 78.911
+    }
+   ]
+  }
+ ],
+ "violations": [],
+ "missingTakes": 9
+}

@@ -1,0 +1,86 @@
+{
+ "concise-k01-1-en": {
+  "text": "This lesson: Z-shape pattern routing. Given two endpoints, build a global route out of three pieces: across, up, across.",
+  "sha256": "a67556dd24f7bd1faf2612f566d73742a85d0e889e0eed46579530c1494f4637",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k01-2-en": {
+  "text": "It is fast and simple. We will see what it computes, why it is correct, and what it does not promise.",
+  "sha256": "432f8da27559ebe443e9a3e1044753ee4fe086ac64035f96e4c059b7dba9888d",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-1-en": {
+  "text": "Global routing cuts the chip into a coarse grid. Each cell is a G-cell, with a column x and a row y.",
+  "sha256": "4995e158b0329f219f31dd8f08cdb98661e024ee66d9f49f95ff6c0c201262e7",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-2-en": {
+  "text": "Between two neighbouring G-cells is an edge. Each edge has a capacity: how many wires it can carry.",
+  "sha256": "6346ac23a56183d4ce93a9dac6b6aaecb36ca260e1a9da9b432d0a3ff2e23c52",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-3-en": {
+  "text": "Input: the grid, endpoints a and b, an orientation and a midpoint rule. Output: a list of adjacent G-cells, and the edges it uses.",
+  "sha256": "f0e7948a82c0473f10a48e5992bfb167ac9e6fdd34558e35f86543b7b3e6e20e",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-1-en": {
+  "text": "The simplest pattern is the L: across, then up, with one bend. From zero zero to three one, the L takes four steps.",
+  "sha256": "bbeabe47dcf4db5597556df416356b103d32f67d6ef5b966d8ce63e0ea60addf",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-2-en": {
+  "text": "A Z adds one bend, and in exchange gets a choice: which column the vertical piece uses.",
+  "sha256": "1218049b9413200b250d4c0e2e0ab0e51e267840ff935e88e7f4cca64b95af0e",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-1-en": {
+  "text": "H V H: across, up, across, with the vertical piece in the middle column m x. V H V: up, across, up, with the horizontal piece in the middle row m y.",
+  "sha256": "ab7aab6fbeb2dbc22a7d0ed8bf9a009373dc211f610944dce1d14aebc02f79b0",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-2-en": {
+  "text": "How is the middle chosen? This lesson's rule: add the two coordinates, divide by two, and round down.",
+  "sha256": "0441720430adc08712c24945e7fbfbce867529a7ac086fa124a20e68388b9968",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-1-en": {
+  "text": "Example: a is zero zero, b is three one. m x is zero plus three, over two: one point five, rounded down to one.",
+  "sha256": "849d35c421122aad356a94381fc273eaba6e92ab7a146d7ccdb8b6570b26188c",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-2-en": {
+  "text": "So the two corners are one zero, and one one.",
+  "sha256": "b78389339420c32c6d632264fb702f0aca8f2a02e5675b8aeb740d7fe56ab1ba",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-1-en": {
+  "text": "Piece one: across from zero zero to one zero, adding one edge.",
+  "sha256": "40d79fb67e1ae65a91d0eb3169d7d950a7b0c68d670128e54130f11bd6f63e86",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-2-en": {
+  "text": "Piece two: up to one one, one more edge.",
+  "sha256": "b2bbd2759efbab0a15657844703c82168cddb9f15eebe23a852b589d390a068f",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-3-en": {
+  "text": "Piece three: two cells across to b. Every cell we step into records one edge.",
+  "sha256": "5f67b3cfde54e2a1a4d8f17f9649dbb8ae6993b40fb4f2f7e84ff6986732cdb3",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ }
+}

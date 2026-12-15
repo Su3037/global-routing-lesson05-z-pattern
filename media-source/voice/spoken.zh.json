@@ -1,0 +1,284 @@
+{
+ "concise-k01-1-zh": {
+  "text": "这一讲：Z 形模式布线。给定两个端点，用横、竖、横三段，构造一条全局布线路径。",
+  "sha256": "01159a2d0dbcaafd7b99b52231cb2b42f4c4d997a2a91ba0fe2fc3ff0505a68a",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k01-2-zh": {
+  "text": "它很快，也很简单；我们要看清它算什么、为什么对，以及它不保证什么。",
+  "sha256": "726ce147cee05f2f1d4c2dadfd62075ee8d7217068d6dd56aa46e7caf02629d4",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k02-1-zh": {
+  "text": "全局布线把芯片切成粗网格，每个格子叫 G cell，坐标是列 x、行 y。",
+  "sha256": "ed0d140b285a1574dcb08bf798db4b8585a9206072aa8ea7b3f0123bb0ecb354",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k02-2-zh": {
+  "text": "相邻两个 G cell 之间是一条格边。每条格边有容量：最多能走几条线。",
+  "sha256": "568c5da725e1a0e4d7aa57f6262f5a96e4c4b78c71090dd7612a7ac9cab7ca46",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k02-3-zh": {
+  "text": "输入：网格、两个端点 a 和 b、方向和中点规则。输出：一串相邻的 G cell，以及它用到的格边。",
+  "sha256": "59117cbcf02e1373c16e07b66984f29d3f44bfff0feb8b1e68ac9a0a27a82f43",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k03-1-zh": {
+  "text": "最简单的模式是 L：先横后竖，只拐一个弯。从零零到三一，L 走四步。",
+  "sha256": "1b0b3c34b74af46b32ced26d95ec1c8b1eda6f6260ced41cbfd533846f905d37",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k03-2-zh": {
+  "text": "Z 多一个弯，换来一个选择：竖的那一段放在哪一列。",
+  "sha256": "c76190d290bf2637e09213d1c912a711fd9501a32eddb9beb3f685fea910b2aa",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k04-1-zh": {
+  "text": "H V H：横、竖、横，竖段在中点列 m x。V H V：竖、横、竖，横段在中点行 m y。",
+  "sha256": "1920c01c036fde09eda0042f2017fc5a1337c5ac09073f6f93e63d27209e0912",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k04-2-zh": {
+  "text": "中点怎么取？本课的规则：两端坐标相加，除以 2，向下取整。",
+  "sha256": "51bd2a5225e6c55d8b05b420b17d2038ab4f3d2c95102af55a61d90f61517a71",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k05-1-zh": {
+  "text": "例子：a 是零零，b 是三一。m x 等于零加三除以二，一点五，向下取整，得一。",
+  "sha256": "fdcb134d38b95145d1f9242466c8a027d3e7eeba5f14e7e50a71b352e53d94e8",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k05-2-zh": {
+  "text": "于是两个角点是：一零，和一一。",
+  "sha256": "ed78b3d4b87d5ee84c38e518866879588b39cb8e4029a8cf14c6e9b3fba08e4b",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k06-1-zh": {
+  "text": "第一段：横着从零零走到一零，加一条边。",
+  "sha256": "38125b73da1f98e2b999ed90db7a642f3497ffcaa1e9586102034cfc7854880b",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k06-2-zh": {
+  "text": "第二段：竖着走到一一，再加一条。",
+  "sha256": "53bc69245f1d1add3084c4d3238a7abf1553a1e8b9ca928f2fb20c4c1aeec40c",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k06-3-zh": {
+  "text": "第三段：横着走两格到 b。每走一格，就记下一条格边。",
+  "sha256": "d3d95a77f503842549603b99fc65f4459e81e0ca6d91f1a3869cf6fb460692a0",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k07-1-zh": {
+  "text": "路径一共五个 G cell、四条边、两个弯。拐点在一零和一一。",
+  "sha256": "27921e63a51c06287107e632b8511f108b70646540cce87e4a7404eac434e3c9",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k07-2-zh": {
+  "text": "弯的个数是数出来的：方向改变一次，就算一个弯。",
+  "sha256": "0c8f8d1d4256d6c1d5e79a259fced054072cab4d32874a897eba7185fc4594c4",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-1-zh": {
+  "text": "L 和 Z 都走四步，可用到的格边不同。",
+  "sha256": "e83c8223ff4acfd09bdfa9cf7e6f2c699721e60702ec8143bf0c06721066d4cc",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-2-zh": {
+  "text": "Z 用了一零到一一这条边，L 用了三零到三一：竖线在不同的列。",
+  "sha256": "432236cf77d06192ae3619b8ee686c3a9565a2a389a7edca0cd02fcf84758f7b",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-3-zh": {
+  "text": "如果中点四舍五入成二，路径又不一样。规则必须写明。",
+  "sha256": "8a2ffa1220659ca9753eae1222c874ea860d3f8dff3b7b049a9858c41fe4d111",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-1-zh": {
+  "text": "每一段只改一个坐标，每一步只走一格，所以路径上相邻两格总是相邻的 G cell。",
+  "sha256": "d05f297c819b962fdbe46354a44cf7c640e48533ef6c40fe48aebb8245d48adf",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-2-zh": {
+  "text": "中点夹在两端之间，所以 x 只朝一个方向走，y 也一样：总步数正好是曼哈顿距离。",
+  "sha256": "1b52b489d9f04a0828bacdd02095a5bbcd57222cd75cc7928c41fa3ef03f7f5b",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-3-zh": {
+  "text": "这说明它最短，可不说明它不拥挤，也不说明它避开了障碍。",
+  "sha256": "339df0f20e7487d3ecae2c6fb3e27d6e1c2b7ccf5477f7ec63da7dc22ed6eaec",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k10-1-zh": {
+  "text": "算中点和角点是常数时间。把路径展开成 L 条单位边，需要 O L 的时间和空间。",
+  "sha256": "54766175bd4d49c3fbd3b76526e9a58fd18733976a1ad0d0ed9f4dc21085b340",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k10-2-zh": {
+  "text": "用哈希表更新每条边的占用也是 O L；扫描整张网格求总溢出，是另外的，格边数的线性时间。",
+  "sha256": "f7a53f2932305b0a8909ea74b7b16b54fdf0e19d27e61701c1de17c1c5fdcea8",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k11-1-zh": {
+  "text": "从零零到一二：m x 等于零点五向下取整，是零，第一段长度为零，被省略。",
+  "sha256": "3448e25270be6b5d625766d0a1936e0a12ee92ab42aa9d707b4c0f191ea8593a",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k11-2-zh": {
+  "text": "这条路径只有一个弯。所以，Z 总有两个弯，这句话是错的。",
+  "sha256": "5e6b2b606c1daf9a6c80c0fede10cb940b854ac5ccfcd16bd6ae17e05521bbb1",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k11-3-zh": {
+  "text": "同一行或同一列时，直接走直线；a 等于 b 时，路径只有一个 G cell，零条边。",
+  "sha256": "ade49b3f7a37c89705ce2814ca938b1da1d1e2d953decad7b26e574f5dbaceb4",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k12-1-zh": {
+  "text": "路线加进去之后，每条边的占用加一。溢出等于占用减容量，小于零时记为零。",
+  "sha256": "80a31418545d8cac86e7323f0d11106e30ca07b41780c4067250e424503600fd",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k12-2-zh": {
+  "text": "四乘三的网格，容量一，一零到二零这条边已经占用一。L 再走它，溢出一；Z 绕开了，溢出零。",
+  "sha256": "dd7d2c502cc51f362f0f948de20181ef13a08fbae26bea0ea349092553dc523c",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k12-3-zh": {
+  "text": "两种模式都对着同一个冻结的背景来比较，不能先放一条再比另一条。",
+  "sha256": "048f9f93bfa37496de711f879538cd43ba4fb663409e923ded719f27740daf20",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k13-1-zh": {
+  "text": "把已占用的边换成一零到一一：现在 Z 溢出一，L 溢出零。",
+  "sha256": "878bc38ecfe8b5d330c1c4a29d9286ada4fae5078fa2ed8aef4958b225eae430",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k13-2-zh": {
+  "text": "Z 不是普遍更好的形状，它只是多一个可以比较的候选。",
+  "sha256": "5d25601503657e5e029a6b6f3caf1a863dbb5f1b3fec887631e458d1aae4f650",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k14-1-zh": {
+  "text": "源课程的小芯片：十二乘八，切成四乘二个 G cell，每格三乘四，容量二。",
+  "sha256": "5a9327f614b97950e9588f4bddfbaad968b23879d3486b1a0b8ae11841648e66",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k14-2-zh": {
+  "text": "引脚坐标先向下整除再截断，A 落在零零，D 落在二一。",
+  "sha256": "d95a1daca19970a7c3d68ee093454eadae4e2944ed20995aa789ced01d8a9da2",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k14-3-zh": {
+  "text": "对着其他线网留下的背景，A 到 D 的 Z 新增溢出一，L 新增三。",
+  "sha256": "14db78d2dc3752217ec8ea61dd6a5b854e9b0f4c5ef272bfbac65060c8c1208c",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k15-1-zh": {
+  "text": "Z 形布线：算中点，走三段，省掉零长度段，再数边和弯。",
+  "sha256": "8b2b925f0d71b77bbabe22e90fae299911d8d20d6668bb9f3afa9adaf9edd290",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k15-2-zh": {
+  "text": "它最短、很快，但不看拥挤也不看障碍；比较时要对着同一个背景去量。",
+  "sha256": "9037f102a726e11b6e693d0d07a373a99778366f713f3711f49b37e1c9837c75",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k15-3-zh": {
+  "text": "去实验台，一步一步构造你自己的 Z。",
+  "sha256": "e1311fde0427c6b1ce943301e90fc3711547f0c92845b969240c0920598a4f81",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w01-1-zh": {
+  "text": "这是实验台。左边是八乘六的 G cell 网格，格边上的数字是已有占用和容量。",
+  "sha256": "825598d9026e71d72dcdf3eb2d2ddf3bc80907f5b79537f41904835ce775dcdd",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w02-1-zh": {
+  "text": "选择 H V H 和向下取整：中点列 m x 用虚线标出，右边的伪代码同步高亮。",
+  "sha256": "cc6d9726551772d1e9bbd84248f118da01bda60da09f0fd98c0eb1f2ffeed134",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w03-1-zh": {
+  "text": "按“单步”：每一步只加一条单位边，执行表记下当前段、新的边和走过的格子。",
+  "sha256": "00ef962023d0c0436ea88be743a5d950657d83b135590fb1ac3a7a165ad09666",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w04-1-zh": {
+  "text": "走完以后，长度、弯数和溢出都按路径重新计算，不是从模式名推出来的。",
+  "sha256": "b403149ab44649f3d483c8789408633b01abd1a459fb2e9e4628d3d829e936e9",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w05-1-zh": {
+  "text": "把 b 拖到相邻的一列：第一段变成零长度，被省略，弯数变成一。",
+  "sha256": "e2c60756f806aaa05738c1414301dd86073e51bd15f3f6227a42d60c09ba2ca1",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w06-1-zh": {
+  "text": "点一条格边，改它的已有占用。说明栏写出：溢出变了，是因为哪条边。",
+  "sha256": "f29fbc8e2283c0975d9b3a0078076de4f9b4d9da33937302078c22b8d78f97ec",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w07-1-zh": {
+  "text": "比较表对着同一个冻结背景，列出四种模式的长度、弯数和溢出。",
+  "sha256": "121f09c5676a5a3082f748a657c1fde0d11e129fbfa182697b30e140787a6f99",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w08-1-zh": {
+  "text": "存一个快照，改完再对比前后差别；挑战区按真实路径和指标判分。",
+  "sha256": "7b7e6c177ff752a04765302dd578fd33fc1399ec88c38bf5b7282a4db96d8e47",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w09-1-zh": {
+  "text": "最后是在线 Python：你的函数返回的路径会被检查、画出来，并和参考答案逐边比较。",
+  "sha256": "1477d33f0b9ea5ebcd4379b23874037e83ff362dd11e85fd9c17703a912c8473",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ }
+}

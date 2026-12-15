@@ -1,0 +1,126 @@
+{
+ "zh": [
+  {
+   "img": "slides/zh/slide-01.jpg",
+   "title": "Z 形模式布线",
+   "notes": "这一课讲两端线网的 Z 形模式布线：它怎样构造，什么时候退化，对拥塞有没有帮助。"
+  },
+  {
+   "img": "slides/zh/slide-02.jpg",
+   "title": "GCell、格边、溢出",
+   "notes": "全局布线先把芯片切成粗网格。每走一步就占用一条格边；格边上的线超过容量，超出的部分就是溢出。"
+  },
+  {
+   "img": "slides/zh/slide-03.jpg",
+   "title": "L 与 Z",
+   "notes": "L 形只拐一次。Z 形多一段，把转弯挪到中间一列或一行。"
+  },
+  {
+   "img": "slides/zh/slide-04.jpg",
+   "title": "一个完整的例子",
+   "notes": "中点向下取整得 1。四步走完，两个弯。如果用 Math.round，竖段挪到第 2 列，长度不变，格边不同。"
+  },
+  {
+   "img": "slides/zh/slide-05.jpg",
+   "title": "伪代码",
+   "notes": "先检查，再处理两种特殊情况，最后算中点并逐格展开三段。"
+  },
+  {
+   "img": "slides/zh/slide-06.jpg",
+   "title": "为什么最短",
+   "notes": "中点在两端之间，所以横向两段方向相同，总长正好等于曼哈顿距离，这是下界，所以最短。"
+  },
+  {
+   "img": "slides/zh/slide-07.jpg",
+   "title": "复杂度",
+   "notes": "拐点是常数时间；展开路径与路径长度成正比；扫描全图溢出要看所有格边。"
+  },
+  {
+   "img": "slides/zh/slide-08.jpg",
+   "title": "退化：不总是两个弯",
+   "notes": "相邻两列时中点落在端点上，第一段消失，只剩一个弯。弯要沿路径数出来。"
+  },
+  {
+   "img": "slides/zh/slide-09.jpg",
+   "title": "Z 不一定更好",
+   "notes": "比较时背景不能先放进任何一个候选。换一条格边已占用，Z 就从更好变成更糟。"
+  },
+  {
+   "img": "slides/zh/slide-10.jpg",
+   "title": "源课程的例子",
+   "notes": "源例子的两端线网都在同一行或同一列。本课单独连 A 和 D，看到 Z 比 L-HV 少新增两个溢出。"
+  },
+  {
+   "img": "slides/zh/slide-11.jpg",
+   "title": "两份源代码不一样",
+   "notes": "源课程的 Python 和浏览器代码取整不同。长度一样，格边不同，所以不能互相验证。"
+  },
+  {
+   "img": "slides/zh/slide-12.jpg",
+   "title": "局限与练习",
+   "notes": "固定模式碰到墙不会绕开。最后到实验台、挑战和 Python 练习里自己做一遍。"
+  }
+ ],
+ "en": [
+  {
+   "img": "slides/en/slide-01.jpg",
+   "title": "Z-shape pattern routing",
+   "notes": "This lesson is about Z-shape pattern routing for two-pin nets: how it is built, when it degenerates, and whether it helps congestion."
+  },
+  {
+   "img": "slides/en/slide-02.jpg",
+   "title": "GCells, grid edges, overflow",
+   "notes": "Global routing first cuts the chip into a coarse grid. Each step uses one grid edge; whatever exceeds the capacity on an edge is overflow."
+  },
+  {
+   "img": "slides/en/slide-03.jpg",
+   "title": "L and Z",
+   "notes": "An L turns once. A Z adds a middle segment and moves the turn to a middle column or row."
+  },
+  {
+   "img": "slides/en/slide-04.jpg",
+   "title": "One complete example",
+   "notes": "The floor midpoint is 1. Four steps, two bends. With Math.round the vertical run moves to column 2: the same length, different edges."
+  },
+  {
+   "img": "slides/en/slide-05.jpg",
+   "title": "Pseudocode",
+   "notes": "Validate, handle the two special cases, then compute the midpoint and expand the three segments cell by cell."
+  },
+  {
+   "img": "slides/en/slide-06.jpg",
+   "title": "Why it is shortest",
+   "notes": "The midpoint lies between the ends, so the two horizontal runs point the same way and the total equals the Manhattan distance, a lower bound: it is shortest."
+  },
+  {
+   "img": "slides/en/slide-07.jpg",
+   "title": "Complexity",
+   "notes": "Waypoints take constant time; expanding the path is proportional to its length; a whole-grid overflow scan looks at every edge."
+  },
+  {
+   "img": "slides/en/slide-08.jpg",
+   "title": "Degenerate: not always two bends",
+   "notes": "For adjacent columns the midpoint lands on an end, the first segment vanishes and only one bend is left. Count bends along the path."
+  },
+  {
+   "img": "slides/en/slide-09.jpg",
+   "title": "Z is not always better",
+   "notes": "No candidate is deposited before the comparison. Move the busy edge and the Z goes from better to worse."
+  },
+  {
+   "img": "slides/en/slide-10.jpg",
+   "title": "The source example",
+   "notes": "Every two-pin net of the source example is aligned. Connecting A and D on its own shows the Z adding two less overflow than L-HV."
+  },
+  {
+   "img": "slides/en/slide-11.jpg",
+   "title": "The two source codes differ",
+   "notes": "The source course's Python and browser codes round differently. Same length, different edges: neither can confirm the other."
+  },
+  {
+   "img": "slides/en/slide-12.jpg",
+   "title": "Limits and practice",
+   "notes": "A fixed pattern does not go around a wall. Finally, work it yourself in the lab, the challenges and the Python practice."
+  }
+ ]
+}

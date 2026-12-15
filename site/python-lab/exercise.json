@@ -1,0 +1,1698 @@
+{
+  "id": "zr05",
+  "filename": "z_starter.py",
+  "starter": "\"\"\"Global Routing Lesson 05 · Z-shape pattern routing · Python practice.\n\nA GCell is a pair of integers (x, y): x to the right, y upwards, both from 0.\nA path is a list of GCells from a to b, both ends included; consecutive cells differ by exactly 1 in exactly\none coordinate (no diagonal steps, no jumps, no repeated cells).\nAn edge is the pair of its two GCells in sorted order, e.g. ((1, 0), (2, 0)); it has no direction.\n\nFill in every TODO. Run the tests with  python3 check.py  (or the \"Test my code\" button in the page).\n\"\"\"\n\n\ndef midpoint(u, v, policy=\"floor\"):\n    \"\"\"Middle coordinate between u and v.\n\n    policy 'floor': (u + v) // 2   (this lesson, like the source Python)\n    policy 'round': JavaScript Math.round((u + v) / 2), i.e. an exact .5 rounds UP (the source browser code)\n    Any other policy: raise ValueError.\n    \"\"\"\n    # TODO\n    raise NotImplementedError\n\n\ndef z_route(a, b, orientation=\"HVH\", policy=\"floor\"):\n    \"\"\"The Z path from a to b, as a list of (x, y) tuples.\n\n    'HVH': a -> (mx, ay) -> (mx, by) -> b  with mx = midpoint(ax, bx, policy)\n    'VHV': a -> (ax, my) -> (bx, my) -> b  with my = midpoint(ay, by, policy)\n    - a == b: return [a]\n    - same row or same column: the straight path from a to b\n    - skip zero-length pieces; put each corner in the path only once\n    - steps may go left or down (use the sign of the difference)\n    - any other orientation (for example the legacy name 'HZ'): raise ValueError\n    \"\"\"\n    # TODO\n    raise NotImplementedError\n\n\ndef path_to_edges(path):\n    \"\"\"List of edges in path order, each as tuple(sorted((p, q))). Raise ValueError if a step is not a unit step.\"\"\"\n    # TODO\n    raise NotImplementedError\n\n\ndef route_metrics(path, background, capacity, grid):\n    \"\"\"Measure one route against a FROZEN background.\n\n    background: dict {edge: usage} (edges as in path_to_edges); capacity: one number for every grid edge;\n    grid: (nx, ny). Add 1 to the usage of every edge of the path, then over EVERY grid edge compute\n    overflow = max(0, usage - capacity).\n    Return {\"length\": edges in the path, \"bends\": direction changes counted along the path,\n            \"total\": sum of overflow, \"max\": largest overflow, \"count\": number of edges with overflow > 0}.\n    \"\"\"\n    # TODO\n    raise NotImplementedError\n\n\ndef compare_patterns(a, b, background, capacity, grid, policy=\"floor\"):\n    \"\"\"route_metrics for the four candidates, each on the SAME background (never add one before another):\n    {\"LHV\": L horizontal-first, \"HVH\": z_route HVH, \"VHV\": z_route VHV, \"LVH\": L vertical-first}.\n    L horizontal-first goes a -> (bx, ay) -> b; L vertical-first goes a -> (ax, by) -> b.\n    \"\"\"\n    # TODO\n    raise NotImplementedError\n\n\nif __name__ == \"__main__\":\n    # A quick look once z_route works: the lesson's worked example.\n    print(z_route((0, 0), (3, 1)))  # expected [(0, 0), (1, 0), (1, 1), (2, 1), (3, 1)]\n",
+  "reference": "\"\"\"Reference solution for the Z-pattern routing practice (Global Routing Lesson 05).\n\nWritten independently of the lesson's JavaScript model (site/js/domain.js): the JS walks a trace of unit steps,\nthis file builds the corner list first and expands it with range(). The test suite compares the two on hand\nfixtures and on several hundred seeded random inputs, so a bug in one port does not hide behind the other.\n\nA GCell is a tuple (x, y) of integers. A path is a list of GCells, both endpoints included, consecutive cells\ndiffering by exactly one in exactly one coordinate. An edge is a pair of GCells in sorted order.\n\"\"\"\n\n\ndef midpoint(u, v, policy=\"floor\"):\n    \"\"\"Middle column/row. 'floor' = (u + v) // 2 (this lesson); 'round' = JavaScript Math.round((u + v) / 2).\"\"\"\n    if policy == \"floor\":\n        return (u + v) // 2\n    if policy == \"round\":\n        s = u + v\n        return s // 2 + (s % 2)  # Math.round of an exact half rounds up (u, v are non-negative integers)\n    raise ValueError(f\"unknown midpoint policy {policy!r}\")\n\n\ndef _expand(corners):\n    path = [corners[0]]\n    for (x0, y0), (x1, y1) in zip(corners, corners[1:]):\n        if x0 != x1 and y0 != y1:\n            raise ValueError(\"corners must differ in one coordinate\")\n        if x0 != x1:\n            step = 1 if x1 > x0 else -1\n            path.extend((x, y0) for x in range(x0 + step, x1 + step, step))\n        elif y0 != y1:\n            step = 1 if y1 > y0 else -1\n            path.extend((x0, y) for y in range(y0 + step, y1 + step, step))\n        # equal corners: a zero-length piece, nothing to add\n    return path\n\n\ndef z_route(a, b, orientation=\"HVH\", policy=\"floor\", grid=None):\n    \"\"\"Return the Z path from a to b. orientation: 'HVH' (horizontal, vertical, horizontal) or 'VHV'.\"\"\"\n    if orientation not in (\"HVH\", \"VHV\"):\n        raise ValueError(f\"orientation must be 'HVH' or 'VHV', got {orientation!r}\")\n    a, b = tuple(a), tuple(b)\n    if grid is not None:\n        nx, ny = grid\n        for c in (a, b):\n            if not (0 <= c[0] < nx and 0 <= c[1] < ny):\n                raise ValueError(f\"{c} is outside the {nx} x {ny} grid\")\n    if a == b:\n        return [a]\n    (ax, ay), (bx, by) = a, b\n    if ax == bx or ay == by:\n        return _expand([a, b])\n    if orientation == \"HVH\":\n        m = midpoint(ax, bx, policy)\n        return _expand([a, (m, ay), (m, by), b])\n    m = midpoint(ay, by, policy)\n    return _expand([a, (ax, m), (bx, m), b])\n\n\ndef l_route(a, b, prefer=\"HV\"):\n    a, b = tuple(a), tuple(b)\n    if a == b:\n        return [a]\n    if prefer == \"HV\":\n        return _expand([a, (b[0], a[1]), b])\n    if prefer == \"VH\":\n        return _expand([a, (a[0], b[1]), b])\n    raise ValueError(f\"prefer must be 'HV' or 'VH', got {prefer!r}\")\n\n\ndef edge_key(p, q):\n    return tuple(sorted((tuple(p), tuple(q))))\n\n\ndef path_to_edges(path):\n    \"\"\"Canonical undirected unit edges in path order. Raise ValueError for a non-adjacent step.\"\"\"\n    out = []\n    for p, q in zip(path, path[1:]):\n        if abs(p[0] - q[0]) + abs(p[1] - q[1]) != 1:\n            raise ValueError(f\"{tuple(p)} -> {tuple(q)} is not a unit step\")\n        out.append(edge_key(p, q))\n    return out\n\n\ndef route_metrics(path, background, capacity, grid):\n    \"\"\"Usage after adding the path to a frozen background, and overflow over every grid edge.\n\n    background: dict {edge: usage}. capacity: one number for every edge. grid: (nx, ny).\n    Returns {\"length\", \"bends\", \"total\", \"max\", \"count\"}.\n    \"\"\"\n    edges = path_to_edges(path)\n    usage = dict(background)\n    for e in edges:\n        usage[e] = usage.get(e, 0) + 1\n    nx, ny = grid\n    total = mx = count = 0\n    for x in range(nx):\n        for y in range(ny):\n            for q in ((x + 1, y), (x, y + 1)):\n                if q[0] < nx and q[1] < ny:\n                    ov = max(0, usage.get(edge_key((x, y), q), 0) - capacity)\n                    total += ov\n                    mx = max(mx, ov)\n                    count += ov > 0\n    bends = 0\n    dirs = [\"H\" if p[0] != q[0] else \"V\" for p, q in zip(path, path[1:])]\n    for d0, d1 in zip(dirs, dirs[1:]):\n        bends += d0 != d1\n    return {\"length\": len(edges), \"bends\": bends, \"total\": total, \"max\": mx, \"count\": count}\n\n\ndef compare_patterns(a, b, background, capacity, grid, policy=\"floor\"):\n    \"\"\"Each pattern measured against the SAME frozen background: {\"LHV\": metrics, \"HVH\": ..., \"VHV\": ..., \"LVH\": ...}.\"\"\"\n    paths = {\"LHV\": l_route(a, b, \"HV\"), \"HVH\": z_route(a, b, \"HVH\", policy), \"VHV\": z_route(a, b, \"VHV\", policy), \"LVH\": l_route(a, b, \"VH\")}\n    return {k: route_metrics(p, background, capacity, grid) for k, p in paths.items()}\n",
+  "grader": "\"\"\"Checker for the Global Routing Lesson 05 Python practice (Z-shape pattern routing).\n\n  python3 check.py                                    # checks z_starter.py\n  python3 check.py --module reference/z_reference.py  # checks the reference\n\nExit code 0 only when every case passes. Expected values in fixtures/cases.json were computed by the lesson's\nJavaScript model (site/js/domain.js) and the small ones were checked by hand (tools/py_cases.mjs).\nPaths are checked against the contract (adjacent unit steps, right ends) before they are compared.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport importlib.util\nimport json\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\n\n\ndef load(path: Path):\n    spec = importlib.util.spec_from_file_location(\"student_z\", path)\n    mod = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(mod)\n    return mod\n\n\ndef as_list(v):\n    \"\"\"Tuples -> lists, recursively, so results compare with the JSON expectations.\"\"\"\n    if isinstance(v, (list, tuple)):\n        return [as_list(x) for x in v]\n    if isinstance(v, dict):\n        return {str(k): as_list(x) for k, x in v.items()}\n    return v\n\n\ndef path_problem(path, a, b):\n    \"\"\"None if the path obeys the contract, else a short description of the first problem.\"\"\"\n    if not isinstance(path, (list, tuple)) or not path:\n        return \"the path must be a non-empty list of (x, y) cells\"\n    cells = []\n    for c in path:\n        if not isinstance(c, (list, tuple)) or len(c) != 2 or not all(isinstance(t, int) for t in c):\n            return f\"{c!r} is not an (x, y) pair of integers\"\n        cells.append((c[0], c[1]))\n    if cells[0] != tuple(a):\n        return f\"the path starts at {cells[0]}, not at a = {tuple(a)}\"\n    if cells[-1] != tuple(b):\n        return f\"the path ends at {cells[-1]}, not at b = {tuple(b)}\"\n    for p, q in zip(cells, cells[1:]):\n        d = abs(p[0] - q[0]) + abs(p[1] - q[1])\n        if d != 1:\n            kind = \"repeats a cell\" if d == 0 else \"is a diagonal step\" if d == 2 and p[0] != q[0] and p[1] != q[1] else \"jumps\"\n            return f\"{p} -> {q} {kind}\"\n    return None\n\n\ndef bg_map(bg):\n    return {tuple(sorted((tuple(e[0]), tuple(e[1])))): u for e, u in bg}\n\n\ndef run_case(mod, case, data):\n    fn, exp = case[\"fn\"], case.get(\"expect\")\n    args = case.get(\"args\", {})\n    try:\n        if case.get(\"raises\"):\n            try:\n                if fn == \"z_route\":\n                    mod.z_route(tuple(args[\"a\"]), tuple(args[\"b\"]), args[\"orientation\"], args.get(\"policy\", \"floor\"))\n                elif fn == \"midpoint\":\n                    mod.midpoint(args[\"u\"], args[\"v\"], args[\"policy\"])\n                elif fn == \"path_to_edges\":\n                    mod.path_to_edges([tuple(c) for c in args[\"path\"]])\n            except NotImplementedError:\n                raise\n            except ValueError:\n                return True, \"ValueError raised as expected\"\n            except Exception as e:  # noqa: BLE001\n                return False, f\"expected ValueError, got {type(e).__name__}: {e}\"\n            return False, \"expected ValueError, nothing was raised\"\n        if fn == \"midpoint\":\n            got = mod.midpoint(args[\"u\"], args[\"v\"], args[\"policy\"])\n        elif fn == \"z_route\":\n            a, b = tuple(args[\"a\"]), tuple(args[\"b\"])\n            got = mod.z_route(a, b, args[\"orientation\"], args.get(\"policy\", \"floor\"))\n            bad = path_problem(got, a, b)\n            if bad:\n                return False, bad\n            got = as_list(got)\n        elif fn == \"path_to_edges\":\n            got = as_list(mod.path_to_edges([tuple(c) for c in args[\"path\"]]))\n        elif fn == \"route_metrics\":\n            got = dict(mod.route_metrics([tuple(c) for c in args[\"path\"]], bg_map(args[\"background\"]), args[\"capacity\"], tuple(args[\"grid\"])))\n        elif fn == \"compare_patterns\":\n            got = {k: dict(v) for k, v in mod.compare_patterns(tuple(args[\"a\"]), tuple(args[\"b\"]), bg_map(args[\"background\"]), args[\"capacity\"], tuple(args[\"grid\"])).items()}\n        else:\n            return False, f\"unknown function {fn}\"\n        return got == exp, (\"ok\" if got == exp else f\"got {got!r}, expected {exp!r}\")\n    except NotImplementedError:\n        return False, \"not implemented yet\"\n    except Exception as e:  # noqa: BLE001\n        return False, f\"{type(e).__name__}: {e}\"\n\n\ndef main(argv=None):\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--module\", default=str(HERE / \"z_starter.py\"))\n    args = ap.parse_args(argv)\n    mod = load(Path(args.module))\n    data = json.loads((HERE / \"fixtures/cases.json\").read_text(encoding=\"utf-8\"))\n    ok_all = True\n    for case in data[\"cases\"]:\n        ok, info = run_case(mod, case, data)\n        ok_all &= ok\n        tag = \"PASS\" if ok else (\"TODO\" if info == \"not implemented yet\" else \"FAIL\")\n        print(f\"{tag}  {case['name']}\" + (\"\" if ok else f\"  ({info})\"))\n    print(\"All tests passed.\" if ok_all else \"Some tests did not pass.\")\n    return 0 if ok_all else 1\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+  "fixtures": {
+    "cases": [
+      {
+        "name": "midpoint(0, 3, 'floor')",
+        "fn": "midpoint",
+        "args": {
+          "u": 0,
+          "v": 3,
+          "policy": "floor"
+        },
+        "expect": 1
+      },
+      {
+        "name": "midpoint(0, 3, 'round')",
+        "fn": "midpoint",
+        "args": {
+          "u": 0,
+          "v": 3,
+          "policy": "round"
+        },
+        "expect": 2
+      },
+      {
+        "name": "midpoint(1, 4, 'floor')",
+        "fn": "midpoint",
+        "args": {
+          "u": 1,
+          "v": 4,
+          "policy": "floor"
+        },
+        "expect": 2
+      },
+      {
+        "name": "midpoint(1, 4, 'round')",
+        "fn": "midpoint",
+        "args": {
+          "u": 1,
+          "v": 4,
+          "policy": "round"
+        },
+        "expect": 3
+      },
+      {
+        "name": "midpoint(0, 4, 'floor')",
+        "fn": "midpoint",
+        "args": {
+          "u": 0,
+          "v": 4,
+          "policy": "floor"
+        },
+        "expect": 2
+      },
+      {
+        "name": "midpoint(3, 0, 'floor')",
+        "fn": "midpoint",
+        "args": {
+          "u": 3,
+          "v": 0,
+          "policy": "floor"
+        },
+        "expect": 1
+      },
+      {
+        "name": "midpoint(2, 2, 'round')",
+        "fn": "midpoint",
+        "args": {
+          "u": 2,
+          "v": 2,
+          "policy": "round"
+        },
+        "expect": 2
+      },
+      {
+        "name": "midpoint rejects policy 'ceil'",
+        "fn": "midpoint",
+        "args": {
+          "u": 0,
+          "v": 3,
+          "policy": "ceil"
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "z_route · Odd midpoint: (0,0) → (3,1)",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "orientation": "HVH",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Same pins, round midpoint",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "orientation": "HVH",
+          "policy": "round"
+        },
+        "expect": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Odd midpoint: (0,0) → (3,1) · VHV",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "orientation": "VHV",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Even span: (0,0) → (4,4)",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            4,
+            4
+          ],
+          "orientation": "HVH",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Same pins, VHV",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            4,
+            4
+          ],
+          "orientation": "VHV",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Adjacent columns: (0,0) → (1,2)",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "orientation": "HVH",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Same row: (1,2) → (4,2)",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            4,
+            2
+          ],
+          "orientation": "HVH",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "z_route · The same GCell",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "orientation": "HVH",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Reversed: (3,1) → (0,0)",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            3,
+            1
+          ],
+          "b": [
+            0,
+            0
+          ],
+          "orientation": "HVH",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Diagnose: (1,0) → (4,3)",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            4,
+            3
+          ],
+          "orientation": "HVH",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Transfer: (5,4) → (1,0), vertical first",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            5,
+            4
+          ],
+          "b": [
+            1,
+            0
+          ],
+          "orientation": "VHV",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "z_route · A wall with one gap at the top",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            6,
+            3
+          ],
+          "orientation": "HVH",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      },
+      {
+        "name": "z_route · Source tiny_gr: A → D",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "orientation": "HVH",
+          "policy": "floor"
+        },
+        "expect": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "z_route rejects the legacy name 'HZ'",
+        "fn": "z_route",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "orientation": "HZ"
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "path_to_edges · worked example",
+        "fn": "path_to_edges",
+        "args": {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "expect": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "path_to_edges · reversed (same edges, reverse order)",
+        "fn": "path_to_edges",
+        "args": {
+          "path": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "expect": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "path_to_edges rejects a diagonal step",
+        "fn": "path_to_edges",
+        "args": {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "expect": null,
+        "raises": true
+      },
+      {
+        "name": "route_metrics · Z helps: (1,0)–(2,0) already used · LHV",
+        "fn": "route_metrics",
+        "args": {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "background": [
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              1
+            ]
+          ],
+          "capacity": 1,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        "expect": {
+          "length": 5,
+          "bends": 1,
+          "total": 1,
+          "max": 1,
+          "count": 1
+        }
+      },
+      {
+        "name": "route_metrics · Z helps: (1,0)–(2,0) already used · HVH",
+        "fn": "route_metrics",
+        "args": {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "background": [
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              1
+            ]
+          ],
+          "capacity": 1,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        "expect": {
+          "length": 5,
+          "bends": 2,
+          "total": 0,
+          "max": 0,
+          "count": 0
+        }
+      },
+      {
+        "name": "route_metrics · Z hurts: (1,0)–(1,1) already used · HVH",
+        "fn": "route_metrics",
+        "args": {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "background": [
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              1
+            ]
+          ],
+          "capacity": 1,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        "expect": {
+          "length": 5,
+          "bends": 2,
+          "total": 1,
+          "max": 1,
+          "count": 1
+        }
+      },
+      {
+        "name": "route_metrics · Source tiny_gr: A → D · LHV",
+        "fn": "route_metrics",
+        "args": {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "background": [
+            [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              3
+            ],
+            [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              4
+            ],
+            [
+              [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              2
+            ]
+          ],
+          "capacity": 2,
+          "grid": [
+            4,
+            2
+          ]
+        },
+        "expect": {
+          "length": 3,
+          "bends": 1,
+          "total": 6,
+          "max": 3,
+          "count": 3
+        }
+      },
+      {
+        "name": "route_metrics · Source tiny_gr: A → D · HVH",
+        "fn": "route_metrics",
+        "args": {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "background": [
+            [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              3
+            ],
+            [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              4
+            ],
+            [
+              [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              2
+            ]
+          ],
+          "capacity": 2,
+          "grid": [
+            4,
+            2
+          ]
+        },
+        "expect": {
+          "length": 3,
+          "bends": 2,
+          "total": 4,
+          "max": 2,
+          "count": 2
+        }
+      },
+      {
+        "name": "route_metrics · A chip with congestion · VHV",
+        "fn": "route_metrics",
+        "args": {
+          "path": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          "background": [
+            [
+              [
+                [
+                  5,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ]
+              ],
+              2
+            ],
+            [
+              [
+                [
+                  6,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ]
+              ],
+              2
+            ],
+            [
+              [
+                [
+                  7,
+                  1
+                ],
+                [
+                  8,
+                  1
+                ]
+              ],
+              2
+            ],
+            [
+              [
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              2
+            ],
+            [
+              [
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  6,
+                  4
+                ],
+                [
+                  7,
+                  4
+                ]
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              1
+            ]
+          ],
+          "capacity": 2,
+          "grid": [
+            10,
+            6
+          ]
+        },
+        "expect": {
+          "length": 10,
+          "bends": 2,
+          "total": 0,
+          "max": 0,
+          "count": 0
+        }
+      },
+      {
+        "name": "compare_patterns · Z helps: (1,0)–(2,0) already used",
+        "fn": "compare_patterns",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "background": [
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              1
+            ]
+          ],
+          "capacity": 1,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        "expect": {
+          "LHV": {
+            "length": 5,
+            "bends": 1,
+            "total": 1,
+            "max": 1,
+            "count": 1
+          },
+          "HVH": {
+            "length": 5,
+            "bends": 2,
+            "total": 0,
+            "max": 0,
+            "count": 0
+          },
+          "VHV": {
+            "length": 5,
+            "bends": 2,
+            "total": 0,
+            "max": 0,
+            "count": 0
+          },
+          "LVH": {
+            "length": 5,
+            "bends": 1,
+            "total": 0,
+            "max": 0,
+            "count": 0
+          }
+        }
+      },
+      {
+        "name": "compare_patterns · Z hurts: (1,0)–(1,1) already used",
+        "fn": "compare_patterns",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "background": [
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              1
+            ]
+          ],
+          "capacity": 1,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        "expect": {
+          "LHV": {
+            "length": 5,
+            "bends": 1,
+            "total": 0,
+            "max": 0,
+            "count": 0
+          },
+          "HVH": {
+            "length": 5,
+            "bends": 2,
+            "total": 1,
+            "max": 1,
+            "count": 1
+          },
+          "VHV": {
+            "length": 5,
+            "bends": 2,
+            "total": 0,
+            "max": 0,
+            "count": 0
+          },
+          "LVH": {
+            "length": 5,
+            "bends": 1,
+            "total": 0,
+            "max": 0,
+            "count": 0
+          }
+        }
+      },
+      {
+        "name": "compare_patterns · Repair: capacity 1, fixed background",
+        "fn": "compare_patterns",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            5,
+            3
+          ],
+          "background": [
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              1
+            ]
+          ],
+          "capacity": 1,
+          "grid": [
+            6,
+            4
+          ]
+        },
+        "expect": {
+          "LHV": {
+            "length": 8,
+            "bends": 1,
+            "total": 1,
+            "max": 1,
+            "count": 1
+          },
+          "HVH": {
+            "length": 8,
+            "bends": 2,
+            "total": 1,
+            "max": 1,
+            "count": 1
+          },
+          "VHV": {
+            "length": 8,
+            "bends": 2,
+            "total": 0,
+            "max": 0,
+            "count": 0
+          },
+          "LVH": {
+            "length": 8,
+            "bends": 1,
+            "total": 0,
+            "max": 0,
+            "count": 0
+          }
+        }
+      },
+      {
+        "name": "compare_patterns · Source tiny_gr: A → D",
+        "fn": "compare_patterns",
+        "args": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "background": [
+            [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              3
+            ],
+            [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              4
+            ],
+            [
+              [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              2
+            ]
+          ],
+          "capacity": 2,
+          "grid": [
+            4,
+            2
+          ]
+        },
+        "expect": {
+          "LHV": {
+            "length": 3,
+            "bends": 1,
+            "total": 6,
+            "max": 3,
+            "count": 3
+          },
+          "HVH": {
+            "length": 3,
+            "bends": 2,
+            "total": 4,
+            "max": 2,
+            "count": 2
+          },
+          "VHV": {
+            "length": 3,
+            "bends": 1,
+            "total": 6,
+            "max": 3,
+            "count": 3
+          },
+          "LVH": {
+            "length": 3,
+            "bends": 1,
+            "total": 4,
+            "max": 2,
+            "count": 3
+          }
+        }
+      }
+    ]
+  },
+  "runner": "import json, types\nfrom pathlib import Path\nimport grader\n\nVIZ = [('odd', (0, 0), (3, 1), 'HVH'), ('adj', (0, 0), (1, 2), 'HVH'), ('reverse', (3, 1), (0, 0), 'HVH'), ('transfer', (5, 4), (1, 0), 'VHV')]\n\ndef _viz(mod):\n    out = {}\n    for sid, a, b, o in VIZ:\n        try:\n            p = mod.z_route(a, b, o, 'floor')\n            out[sid] = {'path': [list(c) if isinstance(c, (list, tuple)) else c for c in p]}\n        except NotImplementedError:\n            out[sid] = {'error': 'not implemented yet'}\n        except Exception as e:\n            out[sid] = {'error': f'{type(e).__name__}: {e}'}\n    return out\n\ndef execute(source, mode):\n    mod = types.ModuleType('__main__' if mode == 'run' else 'student_solution')\n    mod.__file__ = 'z_starter.py'\n    try:\n        exec(compile(source, 'z_starter.py', 'exec'), mod.__dict__)\n    except SystemExit as e:\n        if mode != 'run' or e.code not in (None, 0):\n            raise\n    if mode == 'run':\n        return json.dumps({'kind': 'run'})\n    data = json.loads(Path('fixtures/cases.json').read_text())\n    rows = []\n    for case in data['cases']:\n        passed, info = grader.run_case(mod, case, data)\n        status = 'pass' if passed else 'incomplete' if info == 'not implemented yet' else 'fail'\n        rows.append({'name': case['name'], 'status': status, 'detail': info})\n    return json.dumps({'kind': 'tests', 'rows': rows, 'viz': _viz(mod)})\n",
+  "sample": "# The lesson's worked example by hand: (0,0) -> (3,1), HVH, floor midpoint.\na, b = (0, 0), (3, 1)\nmx = (a[0] + b[0]) // 2\ncorners = [a, (mx, a[1]), (mx, b[1]), b]\nprint(\"mx =\", mx, \"corners:\", corners)\npath = [a]\nfor (x0, y0), (x1, y1) in zip(corners, corners[1:]):\n    while (x0, y0) != (x1, y1):\n        x0 += (x1 > x0) - (x1 < x0)\n        y0 += (y1 > y0) - (y1 < y0)\n        path.append((x0, y0))\nprint(\"path:\", path)\nprint(\"length\", len(path) - 1, \"= Manhattan\", abs(b[0] - a[0]) + abs(b[1] - a[1]))\n"
+}

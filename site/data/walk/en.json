@@ -1,0 +1,372 @@
+{
+ "viewport": {
+  "w": 1440,
+  "h": 810
+ },
+ "lang": "en",
+ "shots": {
+  "w01": [
+   {
+    "img": "data/walk/en-w01-0.jpg",
+    "at": 0,
+    "cursor": [
+     1022,
+     333
+    ],
+    "click": false,
+    "focus": [
+     103,
+     127,
+     1214,
+     683
+    ]
+   }
+  ],
+  "w02": [
+   {
+    "img": "data/walk/en-w02-0.jpg",
+    "at": 0.08,
+    "cursor": [
+     573,
+     150
+    ],
+    "click": true,
+    "focus": [
+     73,
+     82,
+     1294,
+     728
+    ]
+   },
+   {
+    "img": "data/walk/en-w02-1.jpg",
+    "at": 0.4,
+    "cursor": [
+     489,
+     150
+    ],
+    "click": true,
+    "focus": [
+     73,
+     82,
+     1294,
+     728
+    ]
+   },
+   {
+    "img": "data/walk/en-w02-2.jpg",
+    "at": 0.7,
+    "cursor": [
+     981,
+     147
+    ],
+    "click": false,
+    "focus": [
+     70,
+     79,
+     1300,
+     731
+    ]
+   }
+  ],
+  "w03": [
+   {
+    "img": "data/walk/en-w03-0.jpg",
+    "at": 0.05,
+    "cursor": [
+     943,
+     567
+    ],
+    "click": true,
+    "focus": [
+     642,
+     310,
+     760,
+     428
+    ]
+   },
+   {
+    "img": "data/walk/en-w03-1.jpg",
+    "at": 0.25,
+    "cursor": [
+     786,
+     370
+    ],
+    "click": true,
+    "focus": [
+     537,
+     302,
+     903,
+     508
+    ]
+   },
+   {
+    "img": "data/walk/en-w03-2.jpg",
+    "at": 0.47,
+    "cursor": [
+     786,
+     370
+    ],
+    "click": true,
+    "focus": [
+     537,
+     302,
+     903,
+     508
+    ]
+   },
+   {
+    "img": "data/walk/en-w03-3.jpg",
+    "at": 0.69,
+    "cursor": [
+     786,
+     370
+    ],
+    "click": true,
+    "focus": [
+     537,
+     302,
+     903,
+     508
+    ]
+   }
+  ],
+  "w04": [
+   {
+    "img": "data/walk/en-w04-0.jpg",
+    "at": 0.1,
+    "cursor": [
+     860,
+     370
+    ],
+    "click": true,
+    "focus": [
+     537,
+     302,
+     903,
+     508
+    ]
+   },
+   {
+    "img": "data/walk/en-w04-1.jpg",
+    "at": 0.55,
+    "cursor": [
+     1022,
+     333
+    ],
+    "click": false,
+    "focus": [
+     103,
+     127,
+     1214,
+     683
+    ]
+   }
+  ],
+  "w05": [
+   {
+    "img": "data/walk/en-w05-0.jpg",
+    "at": 0.06,
+    "cursor": [
+     584,
+     311
+    ],
+    "click": false,
+    "focus": [
+     0,
+     155,
+     1165,
+     655
+    ]
+   },
+   {
+    "img": "data/walk/en-w05-1.jpg",
+    "at": 0.3,
+    "cursor": [
+     469,
+     311
+    ],
+    "click": false,
+    "focus": [
+     0,
+     155,
+     1165,
+     655
+    ]
+   },
+   {
+    "img": "data/walk/en-w05-2.jpg",
+    "at": 0.6,
+    "cursor": [
+     354,
+     311
+    ],
+    "click": false,
+    "focus": [
+     103,
+     127,
+     1214,
+     683
+    ]
+   }
+  ],
+  "w06": [
+   {
+    "img": "data/walk/en-w06-0.jpg",
+    "at": 0.06,
+    "cursor": [
+     296,
+     397
+    ],
+    "click": true,
+    "focus": [
+     0,
+     155,
+     1165,
+     655
+    ]
+   },
+   {
+    "img": "data/walk/en-w06-1.jpg",
+    "at": 0.4,
+    "cursor": [
+     1123,
+     436
+    ],
+    "click": true,
+    "focus": [
+     545,
+     0,
+     895,
+     504
+    ]
+   },
+   {
+    "img": "data/walk/en-w06-2.jpg",
+    "at": 0.7,
+    "cursor": [
+     1022,
+     600
+    ],
+    "click": false,
+    "focus": [
+     252,
+     0,
+     1188,
+     668
+    ]
+   }
+  ],
+  "w07": [
+   {
+    "img": "data/walk/en-w07-0.jpg",
+    "at": 0.1,
+    "cursor": [
+     1023,
+     410
+    ],
+    "click": false,
+    "focus": [
+     643,
+     196,
+     760,
+     428
+    ]
+   }
+  ],
+  "w08": [
+   {
+    "img": "data/walk/en-w08-0.jpg",
+    "at": 0.05,
+    "cursor": [
+     1070,
+     439
+    ],
+    "click": true,
+    "focus": [
+     642,
+     239,
+     760,
+     428
+    ]
+   },
+   {
+    "img": "data/walk/en-w08-1.jpg",
+    "at": 0.3,
+    "cursor": [
+     573,
+     426
+    ],
+    "click": true,
+    "focus": [
+     102,
+     115,
+     1236,
+     695
+    ]
+   },
+   {
+    "img": "data/walk/en-w08-2.jpg",
+    "at": 0.65,
+    "cursor": [
+     265,
+     392
+    ],
+    "click": false,
+    "focus": [
+     102,
+     115,
+     1236,
+     695
+    ]
+   }
+  ],
+  "w09": [
+   {
+    "img": "data/walk/en-w09-0.jpg",
+    "at": 0.1,
+    "cursor": [
+     343,
+     352
+    ],
+    "click": false,
+    "focus": [
+     131,
+     147,
+     1178,
+     663
+    ]
+   },
+   {
+    "img": "data/walk/en-w09-1.jpg",
+    "at": 0.45,
+    "cursor": [
+     343,
+     352
+    ],
+    "click": true,
+    "focus": [
+     250,
+     214,
+     1059,
+     596
+    ]
+   },
+   {
+    "img": "data/walk/en-w09-2.jpg",
+    "at": 0.66,
+    "cursor": [
+     321,
+     403
+    ],
+    "click": false,
+    "focus": [
+     102,
+     115,
+     1236,
+     695
+    ]
+   }
+  ]
+ }
+}

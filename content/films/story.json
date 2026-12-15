@@ -1,0 +1,402 @@
+{
+ "id": "story",
+ "kind": "music",
+ "music": "wenever",
+ "title": {
+  "zh": "科普 · 换一个形状走线",
+  "en": "Popular science · Route it another shape"
+ },
+ "chapters": {
+  "00": {
+   "zh": "拥挤的芯片",
+   "en": "A crowded chip"
+  },
+  "01": {
+   "zh": "一 · L 和 Z",
+   "en": "I · L and Z"
+  },
+  "02": {
+   "zh": "二 · 怎么画 Z",
+   "en": "II · Drawing a Z"
+  },
+  "03": {
+   "zh": "三 · 量一量",
+   "en": "III · Measure"
+  },
+  "04": {
+   "zh": "四 · 例外",
+   "en": "IV · Exceptions"
+  },
+  "05": {
+   "zh": "五 · 下一步",
+   "en": "V · Next"
+  }
+ },
+ "cues": [
+  {
+   "id": "s01",
+   "scene": "city_story",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "拥挤的芯片",
+    "en": "A crowded chip"
+   },
+   "lines": [
+    {
+     "zh": "芯片上有成千上万条线要连。",
+     "en": "A chip has many thousands of wires to connect.",
+     "hold": 3.5
+    },
+    {
+     "zh": "全局布线先在粗网格上规划走向。",
+     "en": "Global routing first plans them on a coarse grid.",
+     "hold": 3.5
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "id": "s02",
+   "scene": "grid_story",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "格子与容量",
+    "en": "Cells and capacity"
+   },
+   "lines": [
+    {
+     "zh": "每个格子叫 GCell；每条格边只放得下几条线。",
+     "en": "Each cell is a GCell; each cell edge holds only a few wires.",
+     "hold": 4.5
+    }
+   ],
+   "at": 10.75
+  },
+  {
+   "id": "s03",
+   "scene": "l_story",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "一个 L",
+    "en": "An L"
+   },
+   "lines": [
+    {
+     "zh": "从 a 到 b，最简单的是 L：只拐一次弯。",
+     "en": "From a to b, the simplest is an L: one bend.",
+     "hold": 3.5
+    },
+    {
+     "zh": "可这个 L 正好穿过最挤的一排。",
+     "en": "But this L runs right through the most crowded row.",
+     "hold": 3.5
+    },
+    {
+     "zh": "能不能换个形状？",
+     "en": "Could another shape do better?",
+     "hold": 3
+    }
+   ],
+   "at": 17.41
+  },
+  {
+   "id": "s04",
+   "scene": "title_story",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "Z 形布线",
+    "en": "Z-shape routing"
+   },
+   "lines": [
+    {
+     "zh": "",
+     "en": "",
+     "hold": 6.0
+    }
+   ],
+   "at": 32.03
+  },
+  {
+   "id": "s05",
+   "scene": "z_story",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "横、竖、横",
+    "en": "Across, up, across"
+   },
+   "lines": [
+    {
+     "zh": "Z：横、竖、横，三段。",
+     "en": "A Z: across, up, across. Three pieces.",
+     "hold": 3
+    },
+    {
+     "zh": "竖的那一段，在中间那一列。",
+     "en": "The vertical piece sits in the middle column.",
+     "hold": 3.5
+    }
+   ],
+   "at": 40.6
+  },
+  {
+   "id": "s06",
+   "scene": "mid_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "中点列",
+    "en": "The middle column"
+   },
+   "lines": [
+    {
+     "zh": "mx = ⌊(0 + 3) / 2⌋ = 1",
+     "en": "mx = ⌊(0 + 3) / 2⌋ = 1",
+     "hold": 3.5
+    }
+   ],
+   "at": 49.06
+  },
+  {
+   "id": "s07",
+   "scene": "build_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "一步一步",
+    "en": "Step by step"
+   },
+   "lines": [
+    {
+     "zh": "先横着走到第 1 列，",
+     "en": "First across to column 1,",
+     "hold": 3
+    },
+    {
+     "zh": "再竖着走到 b 的那一行，",
+     "en": "then up to b's row,",
+     "hold": 3
+    },
+    {
+     "zh": "最后横着走到 b。",
+     "en": "and finally across to b.",
+     "hold": 3
+    }
+   ],
+   "at": 53.3
+  },
+  {
+   "id": "s08",
+   "scene": "len_story",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "一样长",
+    "en": "Just as long"
+   },
+   "lines": [
+    {
+     "zh": "Z 和 L 一样长：都是 4 步。",
+     "en": "The Z is as short as the L: 4 steps each.",
+     "hold": 4
+    }
+   ],
+   "at": 63.15
+  },
+  {
+   "id": "s09",
+   "scene": "compare_story",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "换形状，换格边",
+    "en": "New shape, new edges"
+   },
+   "lines": [
+    {
+     "zh": "同样的长度，用的格边不同。",
+     "en": "Same length, different cell edges.",
+     "hold": 3
+    },
+    {
+     "zh": "溢出：L-HV 是 3，HVH 是 1，VHV 是 0。",
+     "en": "Overflow: L-HV 3, HVH 1, VHV 0.",
+     "hold": 3.3
+    },
+    {
+     "zh": "一样长，不一样挤。",
+     "en": "Equal length, unequal crowding.",
+     "hold": 2.8
+    }
+   ],
+   "at": 68.2
+  },
+  {
+   "id": "s10",
+   "scene": "hurts_story",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "Z 不总是更好",
+    "en": "Z is not always better"
+   },
+   "lines": [
+    {
+     "zh": "可是 Z 不总是更好。",
+     "en": "But a Z is not always better.",
+     "hold": 3
+    },
+    {
+     "zh": "背景换一处，结果就反过来。",
+     "en": "Move the old wire, and the result flips.",
+     "hold": 3.5
+    },
+    {
+     "zh": "所以要量，不能猜。",
+     "en": "So measure; don't guess.",
+     "hold": 3.5
+    }
+   ],
+   "at": 80.16
+  },
+  {
+   "id": "s11",
+   "scene": "adj_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "只剩一个弯",
+    "en": "Only one bend left"
+   },
+   "lines": [
+    {
+     "zh": "相邻两列：第一段长 0，只剩一个弯。",
+     "en": "Adjacent columns: piece one is empty; one bend left.",
+     "hold": 4
+    }
+   ],
+   "at": 97.19
+  },
+  {
+   "id": "s12",
+   "scene": "wall_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "一堵墙",
+    "en": "A wall"
+   },
+   "lines": [
+    {
+     "zh": "如果中间有一堵墙？",
+     "en": "What if a wall stands in the middle?",
+     "hold": 3
+    },
+    {
+     "zh": "固定的形状，一个也绕不过去。",
+     "en": "No fixed shape can get around it.",
+     "hold": 4
+    },
+    {
+     "zh": "那就要靠下一课：迷宫布线。",
+     "en": "That needs the next lesson: maze routing.",
+     "hold": 4
+    }
+   ],
+   "at": 102.5
+  },
+  {
+   "id": "s13",
+   "scene": "round_story",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "取整也有讲究",
+    "en": "Rounding matters"
+   },
+   "lines": [
+    {
+     "zh": "中点怎么取整，决定竖线走哪一列。",
+     "en": "How the middle is rounded decides which column the vertical piece uses.",
+     "hold": 4.5
+    },
+    {
+     "zh": "本课：向下取整。",
+     "en": "This lesson: round down.",
+     "hold": 3
+    }
+   ],
+   "at": 119.27
+  },
+  {
+   "id": "s14",
+   "scene": "chip_story",
+   "chapter": "05",
+   "layout": "wide",
+   "title": {
+    "zh": "在真实芯片上",
+    "en": "On a real chip"
+   },
+   "lines": [
+    {
+     "zh": "真实的布线器先试 L 和 Z 这样的快速形状，",
+     "en": "Real routers first try fast shapes like L and Z,",
+     "hold": 3.5
+    },
+    {
+     "zh": "再把剩下的难线交给更慢的搜索。",
+     "en": "then hand the hard nets to slower searches.",
+     "hold": 3.5
+    },
+    {
+     "zh": "形状固定，所以很快。",
+     "en": "The shapes are fixed, so they are fast.",
+     "hold": 3
+    },
+    {
+     "zh": "也因为固定，它们不看障碍。",
+     "en": "Because they are fixed, they ignore obstacles.",
+     "hold": 3.5
+    },
+    {
+     "zh": "先算路径，再量拥挤。",
+     "en": "Build the path, then measure the crowding.",
+     "hold": 3.5
+    },
+    {
+     "zh": "Z 形布线：多一个选择。",
+     "en": "Z-shape routing: one more option.",
+     "hold": 4
+    }
+   ],
+   "at": 134.16
+  },
+  {
+   "id": "s15",
+   "scene": "end_story",
+   "chapter": "05",
+   "layout": "title",
+   "title": {
+    "zh": "去实验台",
+    "en": "To the lab"
+   },
+   "lines": [
+    {
+     "zh": "去实验台，拖动 b 试试。",
+     "en": "Go to the lab and drag b yourself.",
+     "hold": 3.5
+    },
+    {
+     "zh": "音乐：We Never (Remix)（若如初见）· Hi Noise / 秋成",
+     "en": "Music: We Never (Remix) · Hi Noise / Qiucheng",
+     "hold": 4
+    }
+   ],
+   "at": 170.6
+  }
+ ]
+}

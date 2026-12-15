@@ -1,0 +1,114 @@
+{
+ "output": "site/media/advanced.zh.mp4",
+ "lang": "zh",
+ "start": 0,
+ "end": 182.989,
+ "fps": 30,
+ "frames": 5490,
+ "width": 1920,
+ "height": 1080,
+ "crf": 20,
+ "codec": "h264",
+ "pixFmt": "yuv420p",
+ "durationProbe": 183,
+ "film": "advanced",
+ "clockId": "advanced.zh",
+ "clockKind": "reading",
+ "clockDuration": 182.989,
+ "clockSha256": "af968dd4a5a674cc8ecf6be039506e980359b00081b1bbd52ac818b4e1276b28",
+ "audio": {
+  "film": "advanced",
+  "lang": "zh",
+  "duration": 182.989,
+  "audio": "score",
+  "wavSha256": "c72e00dc9e7be938256f0e634817595d98931be912af6c6863767a881eb82ec6"
+ },
+ "timeOfFrame": "start + frameIndex / fps",
+ "cueFrames": [
+  {
+   "id": "a01",
+   "firstFrame": 0,
+   "lastFrame": 375
+  },
+  {
+   "id": "a02",
+   "firstFrame": 376,
+   "lastFrame": 1078
+  },
+  {
+   "id": "a03",
+   "firstFrame": 1079,
+   "lastFrame": 1714
+  },
+  {
+   "id": "a04",
+   "firstFrame": 1715,
+   "lastFrame": 2267
+  },
+  {
+   "id": "a05",
+   "firstFrame": 2268,
+   "lastFrame": 2863
+  },
+  {
+   "id": "a06",
+   "firstFrame": 2864,
+   "lastFrame": 3388
+  },
+  {
+   "id": "a07",
+   "firstFrame": 3389,
+   "lastFrame": 3843
+  },
+  {
+   "id": "a08",
+   "firstFrame": 3844,
+   "lastFrame": 4359
+  },
+  {
+   "id": "a09",
+   "firstFrame": 4360,
+   "lastFrame": 4935
+  },
+  {
+   "id": "a10",
+   "firstFrame": 4936,
+   "lastFrame": 5489
+  }
+ ],
+ "sources": {
+  "site/css/film.css": "c28269956391089bd8d9f5013b430857006d5c9b58b1daeb7c2893dabe364d97",
+  "site/css/fonts.css": "4f54c21456413d07b1e91ab4218985dc58c6b8c838ea3003bbbbc77c444344a3",
+  "site/data/films/advanced.clock.zh.json": "af968dd4a5a674cc8ecf6be039506e980359b00081b1bbd52ac818b4e1276b28",
+  "site/data/films/advanced.json": "1f5acd58766602ca9b8905f90a209f9fa2bac1adbd83ec47278b4233611834b0",
+  "site/data/fixtures.json": "f15420104f72c233079961973dabd9b3d5efff345e435d3c35cb83dbbf0765a8",
+  "site/fonts/JetBrainsMono-Bold.woff2": "dddd9541d7c9245fbcfd6d41790d614ce645aecf90fade176aef7ada6edb964d",
+  "site/fonts/JetBrainsMono-Regular.woff2": "7693c3ec5c59444c408641a66f68535d6d10e162b9786c9a6d08c94ac1b5e344",
+  "site/fonts/Newsreader-Italic.woff2": "67a84221c778de1498d6f3a6b0571980eb4dc29ba2d2a4d9081d407d2dc52b54",
+  "site/fonts/Newsreader-Medium.woff2": "cb3e9eb516fb93bb07a3ba8a27dc5c179183f56b09db8fd23c994c37096e4fea",
+  "site/fonts/Newsreader-Regular.woff2": "f98f7cfa2d428a88201d6bbee007a68c2ee42e982bf89c3ede8533c6789a862c",
+  "site/fonts/NotoSans-Italic.woff2": "4985f86c0e570a6ff6fa49a3e5025ac666e4e2b7b7eac5dc8cdc26957e4e3e62",
+  "site/fonts/NotoSans-Regular.woff2": "35dcee6ce9dba7cfadd3c0e6d64625e882d02a73319a97b84fd3553215e24c06",
+  "site/fonts/NotoSans-SemiBold.woff2": "fa43d846ba036c1ec7043dbc21a159dcca2603ec98c09a4ebce4fe281aad9293",
+  "site/fonts/NotoSansSC-Bold.woff2": "5c4b54c3e00c41e9823c3c5a3f14d557d5bbf1e99cbc9ff9c3abd554236b319b",
+  "site/fonts/NotoSansSC-Regular.woff2": "f758c3ab171ab8aff3773c3d7a0fcc82828c1c0cfb383ce535374de7b9c3288f",
+  "site/fonts/NotoSerifSC-Regular.woff2": "f43c3edfaeee0329887997d8315a83142d97f4c667f02fc0134539ccd8f3c8ba",
+  "site/fonts/NotoSerifSC-SemiBold.woff2": "914ca1ee8b5b6de89757315af8fd971f58bfbbadd4047aa81e87fc52eb8b63a4",
+  "site/js/board.js": "b7f1aec559f045da7bafa2a6e96eb1085188b49dbd74f3841e7cb7d4ee8f20a9",
+  "site/js/domain.js": "6806be04f0ae2cdac2f18127a0a17f45541bed51e2f592791c66b21584a22bf3",
+  "site/js/scene.js": "912f8da6580497f0a3731e5644bdff199c8af2494b6c3eb40aa2a8f8f56e741c",
+  "site/js/timeline.js": "442625af02c00bf7f5b05da51d508432d8f471b340cb9562950e41b8590c50ef",
+  "site/render.html": "c05a296acbb6ac251d2b6228a4c333e6066c92e340e3c85c9db731a758055237"
+ },
+ "environment": {
+  "node": "v22.23.5",
+  "playwright": "1.63.0",
+  "chromium": "158.0.8127.88",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "platform": "linux-x64"
+ },
+ "mp4Sha256": "fe9a197a8dea3626409a90dafbfb6127611d77de4d759c2f16cd94aabe37a225",
+ "bytes": 13002923,
+ "wallSeconds": 480,
+ "pageErrors": []
+}

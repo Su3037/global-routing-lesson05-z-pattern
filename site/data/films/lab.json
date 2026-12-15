@@ -1,0 +1,178 @@
+{
+ "id": "lab",
+ "kind": "voice",
+ "title": {
+  "zh": "实验演示 · Z 形布线实验台",
+  "en": "Lab walkthrough · The Z-routing lab"
+ },
+ "chapters": {
+  "01": {
+   "zh": "实验台",
+   "en": "The lab"
+  },
+  "02": {
+   "zh": "单步构造",
+   "en": "Step-by-step"
+  },
+  "03": {
+   "zh": "改输入",
+   "en": "Changing inputs"
+  },
+  "04": {
+   "zh": "比较与练习",
+   "en": "Compare and practise"
+  }
+ },
+ "cues": [
+  {
+   "id": "w01",
+   "chapter": "01",
+   "title": {
+    "zh": "打开实验台",
+    "en": "Open the lab"
+   },
+   "lines": [
+    {
+     "zh": "这是实验台。左边是 8 乘 6 的 GCell 网格，格边上的数字是已有占用和容量。",
+     "en": "This is the lab. On the left, an 8 by 6 GCell grid; the numbers on the edges are existing usage and capacity.",
+     "hold": 3,
+     "speak_zh": "这是实验台。左边是八乘六的 G cell 网格，格边上的数字是已有占用和容量。",
+     "speak_en": "This is the lab. On the left, an eight by six G-cell grid; the numbers on the edges are existing usage and capacity."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w02",
+   "chapter": "01",
+   "title": {
+    "zh": "模式与中点",
+    "en": "Pattern and midpoint"
+   },
+   "lines": [
+    {
+     "zh": "选择 HVH 和向下取整：中点列 mx 用虚线标出，右边的伪代码同步高亮。",
+     "en": "Choose HVH and round down: the middle column mx is marked with a dashed line, and the pseudocode on the right is highlighted in step.",
+     "hold": 3,
+     "speak_zh": "选择 H V H 和向下取整：中点列 m x 用虚线标出，右边的伪代码同步高亮。",
+     "speak_en": "Choose H V H and round down: the middle column m x is marked with a dashed line, and the pseudocode on the right is highlighted in step."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w03",
+   "chapter": "02",
+   "title": {
+    "zh": "单步构造",
+    "en": "Step the construction"
+   },
+   "lines": [
+    {
+     "zh": "按“单步”：每一步只加一条单位边，执行表记下当前段、新的边和走过的格子。",
+     "en": "Press Step: each step adds one unit edge, and the table records the piece, the new edge and the cells so far.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w04",
+   "chapter": "02",
+   "title": {
+    "zh": "走完",
+    "en": "Finish"
+   },
+   "lines": [
+    {
+     "zh": "走完以后，长度、弯数和溢出都按路径重新计算，不是从模式名推出来的。",
+     "en": "At the end, length, bends and overflow are recomputed from the path, not inferred from the pattern name.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w05",
+   "chapter": "03",
+   "title": {
+    "zh": "拖动端点",
+    "en": "Drag an endpoint"
+   },
+   "lines": [
+    {
+     "zh": "把 b 拖到相邻的一列：第一段变成零长度，被省略，弯数变成 1。",
+     "en": "Drag b next to a's column: piece one becomes zero-length and is omitted, and the bend count drops to 1.",
+     "hold": 4,
+     "speak_zh": "把 b 拖到相邻的一列：第一段变成零长度，被省略，弯数变成一。",
+     "speak_en": "Drag b next to a's column: piece one becomes zero-length and is omitted, and the bend count drops to one."
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w06",
+   "chapter": "03",
+   "title": {
+    "zh": "改背景占用",
+    "en": "Change background usage"
+   },
+   "lines": [
+    {
+     "zh": "点一条格边，改它的已有占用。说明栏写出：溢出变了，是因为哪条边。",
+     "en": "Click an edge and change its existing usage. The note says which edge made the overflow change.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w07",
+   "chapter": "04",
+   "title": {
+    "zh": "比较模式",
+    "en": "Compare patterns"
+   },
+   "lines": [
+    {
+     "zh": "比较表对着同一个冻结背景，列出四种模式的长度、弯数和溢出。",
+     "en": "The comparison table lists length, bends and overflow of all four patterns against the same frozen background.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w08",
+   "chapter": "04",
+   "title": {
+    "zh": "快照与挑战",
+    "en": "Snapshot and challenges"
+   },
+   "lines": [
+    {
+     "zh": "存一个快照，改完再对比前后差别；挑战区按真实路径和指标判分。",
+     "en": "Save a snapshot, change things, and compare before and after; the challenges grade the actual path and metrics.",
+     "hold": 3.5
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w09",
+   "chapter": "04",
+   "title": {
+    "zh": "在线 Python",
+    "en": "Online Python"
+   },
+   "lines": [
+    {
+     "zh": "最后是在线 Python：你的函数返回的路径会被检查、画出来，并和参考答案逐边比较。",
+     "en": "Finally, online Python: the path your function returns is checked, drawn and compared edge by edge with the reference.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  }
+ ]
+}

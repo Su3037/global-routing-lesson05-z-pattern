@@ -1,0 +1,220 @@
+{
+ "id": "advanced.zh",
+ "film": "advanced",
+ "lang": "zh",
+ "provisional": false,
+ "scriptSha256": "97955b98936f5288dfbf2aa1c0855a58fba0b7524202cb4005567a200ea49a32",
+ "kind": "reading",
+ "rule": {
+  "zhBase": 0.8,
+  "zhRate": 4.5,
+  "enBase": 0.8,
+  "enRate": 15,
+  "minLine": 2,
+  "tail": 0.8,
+  "lastTail": 2.5,
+  "lead": 0.6
+ },
+ "duration": 182.989,
+ "segments": [
+  {
+   "id": "a01",
+   "chapter": "01",
+   "start": 0,
+   "end": 11.733,
+   "sceneEnd": 12.533,
+   "lines": [
+    {
+     "start": 0.6,
+     "end": 7.4
+    },
+    {
+     "start": 7.4,
+     "end": 11.733
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "chapter": "01",
+   "start": 12.533,
+   "end": 35.156,
+   "sceneEnd": 35.956,
+   "lines": [
+    {
+     "start": 12.533,
+     "end": 21
+    },
+    {
+     "start": 21,
+     "end": 28.689
+    },
+    {
+     "start": 28.689,
+     "end": 35.156
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "chapter": "01",
+   "start": 35.956,
+   "end": 56.356,
+   "sceneEnd": 57.156,
+   "lines": [
+    {
+     "start": 35.956,
+     "end": 43.2
+    },
+    {
+     "start": 43.2,
+     "end": 49.222
+    },
+    {
+     "start": 49.222,
+     "end": 56.356
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "chapter": "02",
+   "start": 57.156,
+   "end": 74.778,
+   "sceneEnd": 75.578,
+   "lines": [
+    {
+     "start": 57.156,
+     "end": 62.844
+    },
+    {
+     "start": 62.844,
+     "end": 68.422
+    },
+    {
+     "start": 68.422,
+     "end": 74.778
+    }
+   ]
+  },
+  {
+   "id": "a05",
+   "chapter": "02",
+   "start": 75.578,
+   "end": 94.644,
+   "sceneEnd": 95.444,
+   "lines": [
+    {
+     "start": 75.578,
+     "end": 81.933
+    },
+    {
+     "start": 81.933,
+     "end": 87.178
+    },
+    {
+     "start": 87.178,
+     "end": 94.644
+    }
+   ]
+  },
+  {
+   "id": "a06",
+   "chapter": "02",
+   "start": 95.444,
+   "end": 112.156,
+   "sceneEnd": 112.956,
+   "lines": [
+    {
+     "start": 95.444,
+     "end": 104.022
+    },
+    {
+     "start": 104.022,
+     "end": 112.156
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "chapter": "02",
+   "start": 112.956,
+   "end": 127.333,
+   "sceneEnd": 128.133,
+   "lines": [
+    {
+     "start": 112.956,
+     "end": 119.422
+    },
+    {
+     "start": 119.422,
+     "end": 127.333
+    }
+   ]
+  },
+  {
+   "id": "a08",
+   "chapter": "03",
+   "start": 128.133,
+   "end": 144.533,
+   "sceneEnd": 145.333,
+   "lines": [
+    {
+     "start": 128.133,
+     "end": 134.044
+    },
+    {
+     "start": 134.044,
+     "end": 141.511
+    },
+    {
+     "start": 141.511,
+     "end": 144.533
+    }
+   ]
+  },
+  {
+   "id": "a09",
+   "chapter": "03",
+   "start": 145.333,
+   "end": 163.733,
+   "sceneEnd": 164.533,
+   "lines": [
+    {
+     "start": 145.333,
+     "end": 150.467
+    },
+    {
+     "start": 150.467,
+     "end": 157.489
+    },
+    {
+     "start": 157.489,
+     "end": 163.733
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "chapter": "04",
+   "start": 164.533,
+   "end": 180.489,
+   "sceneEnd": 182.989,
+   "lines": [
+    {
+     "start": 164.533,
+     "end": 170.667
+    },
+    {
+     "start": 170.667,
+     "end": 176.8
+    },
+    {
+     "start": 176.8,
+     "end": 180.489
+    }
+   ]
+  }
+ ],
+ "violations": []
+}

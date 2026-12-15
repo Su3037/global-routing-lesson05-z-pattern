@@ -1,0 +1,38 @@
+WEBVTT
+
+w01-1
+00:00:00.600 --> 00:00:08.622
+This is the lab. On the left, an 8 by 6 GCell grid; the numbers on the edges are existing usage and capacity.
+
+w02-1
+00:00:09.422 --> 00:00:17.489
+Choose HVH and round down: the middle column mx is marked with a dashed line, and the pseudocode on the right is highlighted in step.
+
+w03-1
+00:00:18.289 --> 00:00:27.089
+Press Step: each step adds one unit edge, and the table records the piece, the new edge and the cells so far.
+
+w04-1
+00:00:27.889 --> 00:00:36.022
+At the end, length, bends and overflow are recomputed from the path, not inferred from the pattern name.
+
+w05-1
+00:00:36.822 --> 00:00:43.844
+Drag b next to a's column: piece one becomes zero-length and is omitted, and the bend count drops to 1.
+
+w06-1
+00:00:44.644 --> 00:00:52.556
+Click an edge and change its existing usage. The note says which edge made the overflow change.
+
+w07-1
+00:00:53.356 --> 00:01:00.600
+The comparison table lists length, bends and overflow of all four patterns against the same frozen background.
+
+w08-1
+00:01:01.400 --> 00:01:08.867
+Save a snapshot, change things, and compare before and after; the challenges grade the actual path and metrics.
+
+w09-1
+00:01:09.667 --> 00:01:18.911
+Finally, online Python: the path your function returns is checked, drawn and compared edge by edge with the reference.
+

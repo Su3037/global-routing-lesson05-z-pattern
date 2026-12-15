@@ -1,0 +1,459 @@
+{
+ "id": "concise",
+ "kind": "voice",
+ "title": {
+  "zh": "精讲 · Z 形模式布线",
+  "en": "Concise · Z-shape pattern routing"
+ },
+ "chapters": {
+  "01": {
+   "zh": "问题",
+   "en": "The problem"
+  },
+  "02": {
+   "zh": "构造",
+   "en": "Construction"
+  },
+  "03": {
+   "zh": "为什么对",
+   "en": "Why it works"
+  },
+  "04": {
+   "zh": "退化情况",
+   "en": "Degenerate cases"
+  },
+  "05": {
+   "zh": "溢出",
+   "en": "Overflow"
+  },
+  "06": {
+   "zh": "小结",
+   "en": "Summary"
+  }
+ },
+ "cues": [
+  {
+   "id": "k01",
+   "scene": "title",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "开场",
+    "en": "Opening"
+   },
+   "lines": [
+    {
+     "zh": "这一讲：Z 形模式布线。给定两个端点，用横、竖、横三段，构造一条全局布线路径。",
+     "en": "This lesson: Z-shape pattern routing. Given two endpoints, build a global route out of three pieces: across, up, across.",
+     "hold": 3
+    },
+    {
+     "zh": "它很快，也很简单；我们要看清它算什么、为什么对，以及它不保证什么。",
+     "en": "It is fast and simple. We will see what it computes, why it is correct, and what it does not promise.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "scene": "problem",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "GCell 与格边",
+    "en": "GCells and edges"
+   },
+   "lines": [
+    {
+     "zh": "全局布线把芯片切成粗网格，每个格子叫 GCell，坐标是列 x、行 y。",
+     "en": "Global routing cuts the chip into a coarse grid. Each cell is a GCell, with a column x and a row y.",
+     "hold": 3,
+     "speak_zh": "全局布线把芯片切成粗网格，每个格子叫 G cell，坐标是列 x、行 y。",
+     "speak_en": "Global routing cuts the chip into a coarse grid. Each cell is a G-cell, with a column x and a row y."
+    },
+    {
+     "zh": "相邻两个 GCell 之间是一条格边。每条格边有容量：最多能走几条线。",
+     "en": "Between two neighbouring GCells is an edge. Each edge has a capacity: how many wires it can carry.",
+     "hold": 3,
+     "speak_zh": "相邻两个 G cell 之间是一条格边。每条格边有容量：最多能走几条线。",
+     "speak_en": "Between two neighbouring G-cells is an edge. Each edge has a capacity: how many wires it can carry."
+    },
+    {
+     "zh": "输入：网格、两个端点 a 和 b、方向和中点规则。输出：一串相邻的 GCell，以及它用到的格边。",
+     "en": "Input: the grid, endpoints a and b, an orientation and a midpoint rule. Output: a list of adjacent GCells, and the edges it uses.",
+     "hold": 3,
+     "speak_zh": "输入：网格、两个端点 a 和 b、方向和中点规则。输出：一串相邻的 G cell，以及它用到的格边。",
+     "speak_en": "Input: the grid, endpoints a and b, an orientation and a midpoint rule. Output: a list of adjacent G-cells, and the edges it uses."
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "scene": "lshape",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "先看 L",
+    "en": "First, the L"
+   },
+   "lines": [
+    {
+     "zh": "最简单的模式是 L：先横后竖，只拐一个弯。从 (0, 0) 到 (3, 1)，L 走 4 步。",
+     "en": "The simplest pattern is the L: across, then up, with one bend. From (0, 0) to (3, 1), the L takes 4 steps.",
+     "hold": 3,
+     "speak_zh": "最简单的模式是 L：先横后竖，只拐一个弯。从零零到三一，L 走四步。",
+     "speak_en": "The simplest pattern is the L: across, then up, with one bend. From zero zero to three one, the L takes four steps."
+    },
+    {
+     "zh": "Z 多一个弯，换来一个选择：竖的那一段放在哪一列。",
+     "en": "A Z adds one bend, and in exchange gets a choice: which column the vertical piece uses.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "scene": "orient",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "两种 Z",
+    "en": "Two kinds of Z"
+   },
+   "lines": [
+    {
+     "zh": "HVH：横、竖、横，竖段在中点列 mx。VHV：竖、横、竖，横段在中点行 my。",
+     "en": "HVH: across, up, across, with the vertical piece in the middle column mx. VHV: up, across, up, with the horizontal piece in the middle row my.",
+     "hold": 3,
+     "speak_zh": "H V H：横、竖、横，竖段在中点列 m x。V H V：竖、横、竖，横段在中点行 m y。",
+     "speak_en": "H V H: across, up, across, with the vertical piece in the middle column m x. V H V: up, across, up, with the horizontal piece in the middle row m y."
+    },
+    {
+     "zh": "中点怎么取？本课的规则：两端坐标相加，除以 2，向下取整。",
+     "en": "How is the middle chosen? This lesson's rule: add the two coordinates, divide by 2, and round down.",
+     "hold": 3,
+     "speak_en": "How is the middle chosen? This lesson's rule: add the two coordinates, divide by two, and round down."
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "scene": "mid",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "算中点",
+    "en": "Compute the middle"
+   },
+   "lines": [
+    {
+     "zh": "例子：a = (0, 0)，b = (3, 1)。mx = ⌊(0 + 3) / 2⌋ = ⌊1.5⌋ = 1。",
+     "en": "Example: a = (0, 0), b = (3, 1). mx = ⌊(0 + 3) / 2⌋ = ⌊1.5⌋ = 1.",
+     "hold": 3,
+     "speak_zh": "例子：a 是零零，b 是三一。m x 等于零加三除以二，一点五，向下取整，得一。",
+     "speak_en": "Example: a is zero zero, b is three one. m x is zero plus three, over two: one point five, rounded down to one."
+    },
+    {
+     "zh": "于是两个角点是：(1, 0) 和 (1, 1)。",
+     "en": "So the two corners are (1, 0) and (1, 1).",
+     "hold": 3,
+     "speak_zh": "于是两个角点是：一零，和一一。",
+     "speak_en": "So the two corners are one zero, and one one."
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "scene": "build",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "逐格走",
+    "en": "Walk cell by cell"
+   },
+   "lines": [
+    {
+     "zh": "第一段：横着从 (0, 0) 走到 (1, 0)，加 1 条边。",
+     "en": "Piece one: across from (0, 0) to (1, 0), adding 1 edge.",
+     "hold": 3,
+     "speak_zh": "第一段：横着从零零走到一零，加一条边。",
+     "speak_en": "Piece one: across from zero zero to one zero, adding one edge."
+    },
+    {
+     "zh": "第二段：竖着走到 (1, 1)，再加 1 条。",
+     "en": "Piece two: up to (1, 1), one more edge.",
+     "hold": 3,
+     "speak_zh": "第二段：竖着走到一一，再加一条。",
+     "speak_en": "Piece two: up to one one, one more edge."
+    },
+    {
+     "zh": "第三段：横着走 2 格到 b。每走一格，就记下一条格边。",
+     "en": "Piece three: two cells across to b. Every cell we step into records one edge.",
+     "hold": 3,
+     "speak_zh": "第三段：横着走两格到 b。每走一格，就记下一条格边。",
+     "speak_en": "Piece three: two cells across to b. Every cell we step into records one edge."
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "scene": "table",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "执行表",
+    "en": "The execution table"
+   },
+   "lines": [
+    {
+     "zh": "路径一共 5 个 GCell、4 条边、2 个弯。拐点在 (1, 0) 和 (1, 1)。",
+     "en": "The path has 5 GCells, 4 edges and 2 bends. The corners are (1, 0) and (1, 1).",
+     "hold": 3,
+     "speak_zh": "路径一共五个 G cell、四条边、两个弯。拐点在一零和一一。",
+     "speak_en": "The path has five G-cells, four edges and two bends. The corners are one zero and one one."
+    },
+    {
+     "zh": "弯的个数是数出来的：方向改变一次，就算一个弯。",
+     "en": "Bends are counted, not assumed: each change of direction is one bend.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "scene": "vsl",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "和 L 比",
+    "en": "Compared with the L"
+   },
+   "lines": [
+    {
+     "zh": "L 和 Z 都走 4 步，可用到的格边不同。",
+     "en": "The L and the Z both take 4 steps, but they use different edges.",
+     "hold": 3,
+     "speak_zh": "L 和 Z 都走四步，可用到的格边不同。",
+     "speak_en": "The L and the Z both take four steps, but they use different edges."
+    },
+    {
+     "zh": "Z 用了 (1,0)–(1,1)，L 用了 (3,0)–(3,1)：竖线在不同的列。",
+     "en": "The Z uses (1,0)–(1,1); the L uses (3,0)–(3,1): the vertical piece is in a different column.",
+     "hold": 3,
+     "speak_zh": "Z 用了一零到一一这条边，L 用了三零到三一：竖线在不同的列。",
+     "speak_en": "The Z uses the edge from one zero to one one; the L uses three zero to three one: the vertical piece is in a different column."
+    },
+    {
+     "zh": "如果中点四舍五入成 2，路径又不一样。规则必须写明。",
+     "en": "If the middle were rounded to 2 instead, the path would change again. The rule must be stated.",
+     "hold": 3,
+     "speak_zh": "如果中点四舍五入成二，路径又不一样。规则必须写明。",
+     "speak_en": "If the middle were rounded to two instead, the path would change again. The rule must be stated."
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "scene": "proof",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "为什么对",
+    "en": "Why it is correct"
+   },
+   "lines": [
+    {
+     "zh": "每一段只改一个坐标，每一步只走一格，所以路径上相邻两格总是相邻的 GCell。",
+     "en": "Each piece changes one coordinate, one cell per step, so consecutive cells are always neighbouring GCells.",
+     "hold": 3,
+     "speak_zh": "每一段只改一个坐标，每一步只走一格，所以路径上相邻两格总是相邻的 G cell。",
+     "speak_en": "Each piece changes one coordinate, one cell per step, so consecutive cells are always neighbouring G-cells."
+    },
+    {
+     "zh": "中点夹在两端之间，所以 x 只朝一个方向走，y 也一样：总步数正好是曼哈顿距离。",
+     "en": "The middle lies between the ends, so x only moves one way, and so does y: the step count is exactly the Manhattan distance.",
+     "hold": 3
+    },
+    {
+     "zh": "这说明它最短，可不说明它不拥挤，也不说明它避开了障碍。",
+     "en": "That makes it shortest. It does not make it uncongested, nor obstacle-free.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k10",
+   "scene": "complexity",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "复杂度",
+    "en": "Complexity"
+   },
+   "lines": [
+    {
+     "zh": "算中点和角点是常数时间。把路径展开成 L 条单位边，需要 O(L) 的时间和空间。",
+     "en": "Computing the middle and the corners takes constant time. Expanding the path into L unit edges takes O(L) time and space.",
+     "hold": 3,
+     "speak_zh": "算中点和角点是常数时间。把路径展开成 L 条单位边，需要 O L 的时间和空间。",
+     "speak_en": "Computing the middle and the corners takes constant time. Expanding the path into L unit edges takes O of L time and space."
+    },
+    {
+     "zh": "用哈希表更新每条边的占用也是 O(L)；扫描整张网格求总溢出，是另外的 O(格边数)。",
+     "en": "Updating usage with a hash map is also O(L); scanning the whole grid for total overflow is a separate O(number of edges).",
+     "hold": 3,
+     "speak_zh": "用哈希表更新每条边的占用也是 O L；扫描整张网格求总溢出，是另外的，格边数的线性时间。",
+     "speak_en": "Updating usage with a hash map is also O of L; scanning the whole grid for total overflow is a separate cost, linear in the number of edges."
+    }
+   ]
+  },
+  {
+   "id": "k11",
+   "scene": "degenerate",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "退化情况",
+    "en": "Degenerate cases"
+   },
+   "lines": [
+    {
+     "zh": "从 (0, 0) 到 (1, 2)：mx = ⌊0.5⌋ = 0，第一段长度为 0，被省略。",
+     "en": "From (0, 0) to (1, 2): mx = ⌊0.5⌋ = 0, so piece one has length 0 and is omitted.",
+     "hold": 3,
+     "speak_zh": "从零零到一二：m x 等于零点五向下取整，是零，第一段长度为零，被省略。",
+     "speak_en": "From zero zero to one two: m x is zero point five rounded down, which is zero, so piece one has length zero and is omitted."
+    },
+    {
+     "zh": "这条路径只有 1 个弯。所以“Z 总有两个弯”是错的。",
+     "en": "This path has only 1 bend. So 'a Z always has two bends' is false.",
+     "hold": 3,
+     "speak_zh": "这条路径只有一个弯。所以，Z 总有两个弯，这句话是错的。",
+     "speak_en": "This path has only one bend. So the claim that a Z always has two bends is false."
+    },
+    {
+     "zh": "同一行或同一列时，直接走直线；a 等于 b 时，路径只有一个 GCell，0 条边。",
+     "en": "On the same row or column, go straight; when a equals b, the path is one GCell with 0 edges.",
+     "hold": 3,
+     "speak_zh": "同一行或同一列时，直接走直线；a 等于 b 时，路径只有一个 G cell，零条边。",
+     "speak_en": "On the same row or column, go straight; when a equals b, the path is one G-cell with zero edges."
+    }
+   ]
+  },
+  {
+   "id": "k12",
+   "scene": "overflow",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "占用与溢出",
+    "en": "Usage and overflow"
+   },
+   "lines": [
+    {
+     "zh": "路线加进去之后，每条边的占用加 1。溢出 = max(0, 占用 − 容量)。",
+     "en": "After adding the route, each of its edges gains 1 usage. Overflow = max(0, usage − capacity).",
+     "hold": 3,
+     "speak_zh": "路线加进去之后，每条边的占用加一。溢出等于占用减容量，小于零时记为零。",
+     "speak_en": "After adding the route, each of its edges gains one usage. Overflow is usage minus capacity, or zero if that is negative."
+    },
+    {
+     "zh": "4 × 3 网格，容量 1，(1,0)–(2,0) 已经占用 1。L 再走它，溢出 1；Z 绕开了，溢出 0。",
+     "en": "A 4 × 3 grid, capacity 1, with (1,0)–(2,0) already used once. The L uses it again: overflow 1. The Z avoids it: overflow 0.",
+     "hold": 3,
+     "speak_zh": "四乘三的网格，容量一，一零到二零这条边已经占用一。L 再走它，溢出一；Z 绕开了，溢出零。",
+     "speak_en": "A four by three grid, capacity one, with the edge from one zero to two zero already used once. The L uses it again: overflow one. The Z avoids it: overflow zero."
+    },
+    {
+     "zh": "两种模式都对着同一个冻结的背景来比较，不能先放一条再比另一条。",
+     "en": "Both patterns are compared against the same frozen background, never one after depositing the other.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k13",
+   "scene": "hurts",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "反过来",
+    "en": "The reverse"
+   },
+   "lines": [
+    {
+     "zh": "把已占用的边换成 (1,0)–(1,1)：现在 Z 溢出 1，L 溢出 0。",
+     "en": "Move the used edge to (1,0)–(1,1): now the Z overflows by 1, and the L by 0.",
+     "hold": 3,
+     "speak_zh": "把已占用的边换成一零到一一：现在 Z 溢出一，L 溢出零。",
+     "speak_en": "Move the used edge to one zero to one one: now the Z overflows by one, and the L by zero."
+    },
+    {
+     "zh": "Z 不是普遍更好的形状，它只是多一个可以比较的候选。",
+     "en": "A Z is not a universally better shape; it is one more candidate to compare.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k14",
+   "scene": "source",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "源课程的例子",
+    "en": "The source example"
+   },
+   "lines": [
+    {
+     "zh": "源课程的小芯片：12 × 8，切成 4 × 2 个 GCell，每格 3 × 4，容量 2。",
+     "en": "The source course's small chip: 12 × 8, cut into 4 × 2 GCells of 3 × 4, capacity 2.",
+     "hold": 3,
+     "speak_zh": "源课程的小芯片：十二乘八，切成四乘二个 G cell，每格三乘四，容量二。",
+     "speak_en": "The source course's small chip: twelve by eight, cut into four by two G-cells of three by four, capacity two."
+    },
+    {
+     "zh": "引脚坐标先向下整除再截断，A 落在 (0, 0)，D 落在 (2, 1)。",
+     "en": "Pin coordinates are floor-divided and clamped: A lands in (0, 0), D in (2, 1).",
+     "hold": 3,
+     "speak_zh": "引脚坐标先向下整除再截断，A 落在零零，D 落在二一。",
+     "speak_en": "Pin coordinates are floor-divided and clamped: A lands in zero zero, D in two one."
+    },
+    {
+     "zh": "对着其他线网留下的背景，A 到 D 的 Z 新增溢出 1，L 新增 3。",
+     "en": "Against the background left by the other nets, the Z from A to D adds 1 overflow, the L adds 3.",
+     "hold": 3,
+     "speak_zh": "对着其他线网留下的背景，A 到 D 的 Z 新增溢出一，L 新增三。",
+     "speak_en": "Against the background left by the other nets, the Z from A to D adds one overflow, the L adds three."
+    }
+   ]
+  },
+  {
+   "id": "k15",
+   "scene": "takeaway",
+   "chapter": "06",
+   "layout": "board",
+   "title": {
+    "zh": "小结",
+    "en": "Summary"
+   },
+   "lines": [
+    {
+     "zh": "Z 形布线：算中点，走三段，省掉零长度段，再数边和弯。",
+     "en": "Z-shape routing: compute the middle, walk three pieces, drop zero-length ones, then count edges and bends.",
+     "hold": 3
+    },
+    {
+     "zh": "它最短、很快，但不看拥挤也不看障碍；比较时要对着同一个背景去量。",
+     "en": "It is shortest and fast, but it ignores congestion and obstacles. Compare candidates against the same background.",
+     "hold": 3
+    },
+    {
+     "zh": "去实验台，一步一步构造你自己的 Z。",
+     "en": "Go to the lab and build your own Z, step by step.",
+     "hold": 3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+WEBVTT
+
+s01-1
+00:00:00.400 --> 00:00:04.089
+A chip has many thousands of wires to connect.
+
+s01-2
+00:00:04.089 --> 00:00:08.222
+Global routing first plans them on a coarse grid.
+
+s02-1
+00:00:11.050 --> 00:00:16.406
+Each cell is a GCell; each cell edge holds only a few wires.
+
+s03-1
+00:00:17.710 --> 00:00:22.177
+From a to b, the simplest is an L: one bend.
+
+s03-2
+00:00:22.177 --> 00:00:25.977
+But this L runs right through the most crowded row.
+
+s03-3
+00:00:25.977 --> 00:00:28.977
+Could another shape do better?
+
+s05-1
+00:00:40.900 --> 00:00:44.033
+A Z: across, up, across. Three pieces.
+
+s05-2
+00:00:44.033 --> 00:00:47.722
+The vertical piece sits in the middle column.
+
+s06-1
+00:00:49.360 --> 00:00:52.860
+mx = ⌊(0 + 3) / 2⌋ = 1
+
+s07-1
+00:00:53.600 --> 00:00:56.600
+First across to column 1,
+
+s07-2
+00:00:56.600 --> 00:00:59.733
+then up to b's row,
+
+s07-3
+00:00:59.733 --> 00:01:02.733
+and finally across to b.
+
+s08-1
+00:01:03.450 --> 00:01:07.450
+The Z is as short as the L: 4 steps each.
+
+s09-1
+00:01:08.500 --> 00:01:12.189
+Same length, different cell edges.
+
+s09-2
+00:01:12.189 --> 00:01:16.433
+Overflow: L-HV 3, HVH 1, VHV 0.
+
+s09-3
+00:01:16.433 --> 00:01:19.233
+Equal length, unequal crowding.
+
+s10-1
+00:01:20.460 --> 00:01:23.460
+But a Z is not always better.
+
+s10-2
+00:01:23.460 --> 00:01:27.149
+Move the old wire, and the result flips.
+
+s10-3
+00:01:27.149 --> 00:01:30.649
+So measure; don't guess.
+
+s11-1
+00:01:37.490 --> 00:01:41.957
+Adjacent columns: piece one is empty; one bend left.
+
+s12-1
+00:01:42.800 --> 00:01:45.800
+What if a wall stands in the middle?
+
+s12-2
+00:01:45.800 --> 00:01:49.800
+No fixed shape can get around it.
+
+s12-3
+00:01:49.800 --> 00:01:53.800
+That needs the next lesson: maze routing.
+
+s13-1
+00:01:59.570 --> 00:02:04.370
+How the middle is rounded decides which column the vertical piece uses.
+
+s13-2
+00:02:04.370 --> 00:02:07.370
+This lesson: round down.
+
+s14-1
+00:02:14.460 --> 00:02:19.260
+Real routers first try fast shapes like L and Z,
+
+s14-2
+00:02:19.260 --> 00:02:23.393
+then hand the hard nets to slower searches.
+
+s14-3
+00:02:23.393 --> 00:02:26.416
+The shapes are fixed, so they are fast.
+
+s14-4
+00:02:26.416 --> 00:02:30.104
+Because they are fixed, they ignore obstacles.
+
+s14-5
+00:02:30.104 --> 00:02:33.604
+Build the path, then measure the crowding.
+
+s14-6
+00:02:33.604 --> 00:02:37.604
+Z-shape routing: one more option.
+
+s15-1
+00:02:50.900 --> 00:02:54.400
+Go to the lab and drag b yourself.
+
+s15-2
+00:02:54.400 --> 00:03:00.200
+Music: We Never (Remix) · Hi Noise / Qiucheng
+

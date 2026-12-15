@@ -1,0 +1,110 @@
+WEBVTT
+
+a01-1
+00:00:00.600 --> 00:00:07.400
+The concise film gave the algorithm. This one asks: which claims fail on one small counterexample?
+
+a01-2
+00:00:07.400 --> 00:00:11.733
+Each section answers with a small example you can check by hand.
+
+a02-1
+00:00:12.533 --> 00:00:21.000
+In the source Python, prefer = "HZ" means horizontal first; any other string takes the vertical-first branch.
+
+a02-2
+00:00:21.000 --> 00:00:28.689
+This lesson says HVH and VHV, and a misspelled mode is rejected instead of silently becoming the other one.
+
+a02-3
+00:00:28.689 --> 00:00:35.156
+The L's "HV" has one bend; the Z's HVH has two. Similar names, different shapes.
+
+a03-1
+00:00:35.956 --> 00:00:43.200
+The source course has two implementations: Python uses (ax + bx) // 2, the browser uses Math.round.
+
+a03-2
+00:00:43.200 --> 00:00:49.222
+(0,0) → (3,1): Python bends at x = 1, the browser at x = 2.
+
+a03-3
+00:00:49.222 --> 00:00:56.356
+Both have 4 edges, but they occupy different edges. So neither can serve as the other's answer key.
+
+a04-1
+00:00:57.156 --> 00:01:02.844
+'Off the same row and column, so always three pieces and two bends'?
+
+a04-2
+00:01:02.844 --> 00:01:08.422
+(0,0) → (1,2): mx = 0, piece one has length 0, only 1 bend.
+
+a04-3
+00:01:08.422 --> 00:01:14.778
+Count bends from the expanded path; do not infer them from the pattern name.
+
+a05-1
+00:01:15.578 --> 00:01:21.933
+The source chip has only 2 rows. VHV's middle row is my = ⌊(0 + 1) / 2⌋ = 0.
+
+a05-2
+00:01:21.933 --> 00:01:27.178
+So VHV from A to D degenerates into exactly the L-HV path.
+
+a05-3
+00:01:27.178 --> 00:01:34.644
+And every two-pin net in the source example shares a row or column: there, Z and L are identical.
+
+a06-1
+00:01:35.444 --> 00:01:44.022
+Swap a and b: floor((ax + bx) / 2) is unchanged, so the edge set is the same, only reversed.
+
+a06-2
+00:01:44.022 --> 00:01:52.156
+Mirror the grid, though, and rounding down becomes rounding up: the exact path may change, its length does not.
+
+a07-1
+00:01:52.956 --> 00:01:59.422
+Letting the learner choose the middle column is an extension, not this lesson's Z constructor.
+
+a07-2
+00:01:59.422 --> 00:02:07.333
+Inside the span, length stays Manhattan; outside, the route doubles back and gets longer.
+
+a08-1
+00:02:08.133 --> 00:02:14.044
+To compare two patterns, use the same background usage and the same capacity.
+
+a08-2
+00:02:14.044 --> 00:02:21.511
+If the L is deposited first and the Z evaluated afterwards, the Z competes with the L itself: the comparison is unfair.
+
+a08-3
+00:02:21.511 --> 00:02:24.533
+A tie is a legitimate result.
+
+a09-1
+00:02:25.333 --> 00:02:30.467
+Column 3 is blocked in rows 0–3; only row 4 is open.
+
+a09-2
+00:02:30.467 --> 00:02:37.489
+HVH, VHV, L-HV and L-VH all pass through a blocked cell: the path check fails.
+
+a09-3
+00:02:37.489 --> 00:02:43.733
+The Z constructor never detours by itself. When a detour is needed, switch to maze search.
+
+a10-1
+00:02:44.533 --> 00:02:50.667
+It handles two pins only; multi-pin nets must be split first or handled otherwise.
+
+a10-2
+00:02:50.667 --> 00:02:56.800
+No rip-up and reroute, no tracks or vias: this is not detailed routing.
+
+a10-3
+00:02:56.800 --> 00:03:00.489
+Overflow is an estimate on a coarse grid.
+

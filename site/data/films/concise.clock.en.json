@@ -1,0 +1,335 @@
+{
+ "id": "concise.en",
+ "film": "concise",
+ "lang": "en",
+ "provisional": true,
+ "scriptSha256": "566ecee1d755fb881f1a70cda9a8d9f9996a7aa98233d8bc7d010e009ae56a34",
+ "kind": "voice",
+ "rule": {
+  "pause": 0.55,
+  "offset": 0.2,
+  "minLine": 1.6,
+  "lead": 0.6,
+  "tail": 0.8,
+  "lastTail": 2.5
+ },
+ "duration": 285.506,
+ "segments": [
+  {
+   "id": "k01",
+   "chapter": "01",
+   "start": 0,
+   "end": 17.6,
+   "sceneEnd": 18.4,
+   "lines": [
+    {
+     "start": 0.6,
+     "end": 10.35,
+     "voice": "media-source/voice/concise-k01-1-en.m4a",
+     "voiceAt": 0.8,
+     "voiceDuration": 9.2
+    },
+    {
+     "start": 10.35,
+     "end": 17.6,
+     "voice": "media-source/voice/concise-k01-2-en.m4a",
+     "voiceAt": 10.55,
+     "voiceDuration": 6.7
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "chapter": "01",
+   "start": 18.4,
+   "end": 43.55,
+   "sceneEnd": 44.35,
+   "lines": [
+    {
+     "start": 18.4,
+     "end": 25.65,
+     "voice": "media-source/voice/concise-k02-1-en.m4a",
+     "voiceAt": 18.6,
+     "voiceDuration": 6.7
+    },
+    {
+     "start": 25.65,
+     "end": 32.8,
+     "voice": "media-source/voice/concise-k02-2-en.m4a",
+     "voiceAt": 25.85,
+     "voiceDuration": 6.6
+    },
+    {
+     "start": 32.8,
+     "end": 43.55,
+     "voice": "media-source/voice/concise-k02-3-en.m4a",
+     "voiceAt": 33,
+     "voiceDuration": 10.2
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "chapter": "01",
+   "start": 44.35,
+   "end": 60.15,
+   "sceneEnd": 60.95,
+   "lines": [
+    {
+     "start": 44.35,
+     "end": 53.6,
+     "voice": "media-source/voice/concise-k03-1-en.m4a",
+     "voiceAt": 44.55,
+     "voiceDuration": 8.7
+    },
+    {
+     "start": 53.6,
+     "end": 60.15,
+     "voice": "media-source/voice/concise-k03-2-en.m4a",
+     "voiceAt": 53.8,
+     "voiceDuration": 6
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "chapter": "02",
+   "start": 60.95,
+   "end": 82.05,
+   "sceneEnd": 82.85,
+   "lines": [
+    {
+     "start": 60.95,
+     "end": 74.7,
+     "voice": "media-source/voice/concise-k04-1-en.m4a",
+     "voiceAt": 61.15,
+     "voiceDuration": 13.2
+    },
+    {
+     "start": 74.7,
+     "end": 82.05,
+     "voice": "media-source/voice/concise-k04-2-en.m4a",
+     "voiceAt": 74.9,
+     "voiceDuration": 6.8
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "chapter": "02",
+   "start": 82.85,
+   "end": 92.894,
+   "sceneEnd": 93.694,
+   "lines": [
+    {
+     "start": 82.85,
+     "end": 88.761
+    },
+    {
+     "start": 88.761,
+     "end": 92.894
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "chapter": "02",
+   "start": 93.694,
+   "end": 109.317,
+   "sceneEnd": 110.117,
+   "lines": [
+    {
+     "start": 93.694,
+     "end": 98.828
+    },
+    {
+     "start": 98.828,
+     "end": 103.183
+    },
+    {
+     "start": 103.183,
+     "end": 109.317
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "chapter": "02",
+   "start": 110.117,
+   "end": 122.606,
+   "sceneEnd": 123.406,
+   "lines": [
+    {
+     "start": 110.117,
+     "end": 116.694
+    },
+    {
+     "start": 116.694,
+     "end": 122.606
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "chapter": "02",
+   "start": 123.406,
+   "end": 140.472,
+   "sceneEnd": 141.272,
+   "lines": [
+    {
+     "start": 123.406,
+     "end": 127.65
+    },
+    {
+     "start": 127.65,
+     "end": 134.228
+    },
+    {
+     "start": 134.228,
+     "end": 140.472
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "chapter": "03",
+   "start": 141.272,
+   "end": 165.561,
+   "sceneEnd": 166.361,
+   "lines": [
+    {
+     "start": 141.272,
+     "end": 149.961
+    },
+    {
+     "start": 149.961,
+     "end": 158.761
+    },
+    {
+     "start": 158.761,
+     "end": 165.561
+    }
+   ]
+  },
+  {
+   "id": "k10",
+   "chapter": "03",
+   "start": 166.361,
+   "end": 183.961,
+   "sceneEnd": 184.761,
+   "lines": [
+    {
+     "start": 166.361,
+     "end": 174.828
+    },
+    {
+     "start": 174.828,
+     "end": 183.961
+    }
+   ]
+  },
+  {
+   "id": "k11",
+   "chapter": "04",
+   "start": 184.761,
+   "end": 205.272,
+   "sceneEnd": 206.072,
+   "lines": [
+    {
+     "start": 184.761,
+     "end": 191.228
+    },
+    {
+     "start": 191.228,
+     "end": 197.139
+    },
+    {
+     "start": 197.139,
+     "end": 205.272
+    }
+   ]
+  },
+  {
+   "id": "k12",
+   "chapter": "05",
+   "start": 206.072,
+   "end": 229.361,
+   "sceneEnd": 230.161,
+   "lines": [
+    {
+     "start": 206.072,
+     "end": 213.094
+    },
+    {
+     "start": 213.094,
+     "end": 221.672
+    },
+    {
+     "start": 221.672,
+     "end": 229.361
+    }
+   ]
+  },
+  {
+   "id": "k13",
+   "chapter": "05",
+   "start": 230.161,
+   "end": 242.65,
+   "sceneEnd": 243.45,
+   "lines": [
+    {
+     "start": 230.161,
+     "end": 236.406
+    },
+    {
+     "start": 236.406,
+     "end": 242.65
+    }
+   ]
+  },
+  {
+   "id": "k14",
+   "chapter": "05",
+   "start": 243.45,
+   "end": 262.961,
+   "sceneEnd": 263.761,
+   "lines": [
+    {
+     "start": 243.45,
+     "end": 250.25
+    },
+    {
+     "start": 250.25,
+     "end": 256.606
+    },
+    {
+     "start": 256.606,
+     "end": 262.961
+    }
+   ]
+  },
+  {
+   "id": "k15",
+   "chapter": "06",
+   "start": 263.761,
+   "end": 283.006,
+   "sceneEnd": 285.506,
+   "lines": [
+    {
+     "start": 263.761,
+     "end": 270.628
+    },
+    {
+     "start": 270.628,
+     "end": 278.539
+    },
+    {
+     "start": 278.539,
+     "end": 283.006
+    }
+   ]
+  }
+ ],
+ "violations": [],
+ "missingTakes": 29
+}
